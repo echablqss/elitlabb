@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pretest Literasi Energi | E-Lit Lab</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #172b4d;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 16px 6%;
+            background: #e52525;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .topbar-title {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .topbar-progress {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 45px 20px 70px;
+        }
+
+        .intro-card,
+        .question-card,
+        .result-card {
+            background: #ffffff;
+            border: 1px solid #e1e7ef;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .intro-card {
+            padding: 40px;
+            margin-bottom: 25px;
+        }
+
+        .intro-card h1 {
+            margin: 0 0 10px;
+            font-size: 34px;
+        }
+
+        .intro-card p {
+            color: #5b6b7d;
+            line-height: 1.7;
+        }
+
+        .name-box {
+            margin-top: 25px;
+        }
+
+        .name-box label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 700;
+        }
+
+        .name-box input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #cfd8e3;
+            border-radius: 12px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .name-box input:focus {
+            border-color: #e52525;
+            box-shadow: 0 0 0 3px rgba(229, 37, 37, 0.10);
+        }
+
+        .start-button,
+        .next-button,
+        .restart-button {
+            border: 0;
+            border-radius: 12px;
+            padding: 13px 22px;
+            background: #e52525;
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .start-button {
+            margin-top: 18px;
+        }
+
+        .start-button:hover,
+        .next-button:hover,
+        .restart-button:hover {
+            transform: translateY(-1px);
+            opacity: 0.92;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .question-card {
+            overflow: hidden;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 20px 25px;
+            background: #fff5f5;
+            border-bottom: 1px solid #f0dcdc;
+        }
+
+        .question-number {
+            font-size: 16px;
+            font-weight: 800;
+            color: #b71919;
+        }
+
+        .timer {
+            min-width: 120px;
+            padding: 10px 15px;
+            border-radius: 10px;
+            background: #172b4d;
+            color: white;
+            text-align: center;
+            font-family: "Courier New", monospace;
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .timer.warning {
+            background: #b45309;
+        }
+
+        .timer.danger {
+            background: #b91c1c;
+        }
+
+        .question-body {
+            padding: 30px;
+        }
+
+        .question-text {
+            margin: 0 0 25px;
+            font-size: 18px;
+            line-height: 1.75;
+            color: #172b4d;
+            white-space: pre-line;
+        }
+
+        .question-table {
+            width: 100%;
+            margin: 0 0 25px;
+            border-collapse: collapse;
+        }
+
+        .question-table th,
+        .question-table td {
+            padding: 10px;
+            border: 1px solid #cfd8e3;
+            text-align: center;
+        }
+
+        .question-table th {
+            background: #f3f6fa;
+        }
+
+        .options {
+            display: grid;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            border: 1px solid #d9e1ea;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.15s ease;
+        }
+
+        .option:hover {
+            background: #fafcff;
+            border-color: #aebdce;
+        }
+
+        .option.selected {
+            background: #fff2f2;
+            border-color: #e52525;
+        }
+
+        .option input {
+            margin-top: 4px;
+            accent-color: #e52525;
+        }
+
+        .option-text {
+            line-height: 1.55;
+        }
+
+        .question-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding: 20px 30px 30px;
+        }
+
+        .result-card {
+            padding: 35px;
+        }
+
+        .result-card h1 {
+            margin-top: 0;
+        }
+
+        .score-box {
+            margin: 20px 0 30px;
+            padding: 25px;
+            border-radius: 16px;
+            background: #f3f7fb;
+            text-align: center;
+        }
+
+        .score-box .score {
+            display: block;
+            font-size: 46px;
+            font-weight: 900;
+            color: #e52525;
+        }
+
+        .result-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .result-table th,
+        .result-table td {
+            padding: 12px;
+            border: 1px solid #d9e1ea;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .result-table th {
+            background: #f3f6fa;
+        }
+
+        .correct {
+            color: #15803d;
+            font-weight: 800;
+        }
+
+        .wrong {
+            color: #b91c1c;
+            font-weight: 800;
+        }
+
+        .answer-review {
+            margin-top: 8px;
+            color: #53657a;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .secondary-button {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 12px;
+            background: #eef2f7;
+            color: #172b4d;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        @media (max-width: 700px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .intro-card,
+            .result-card {
+                padding: 25px 20px;
+            }
+
+            .question-body {
+                padding: 22px 18px;
+            }
+
+            .question-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .question-footer {
+                padding: 15px 18px 22px;
+            }
+
+            .question-text {
+                font-size: 16px;
+            }
+        }
+    </style>
+
+    <style>
+        /* Perlindungan dasar terhadap penyalinan/seleksi teks. */
+        body.quiz-active,
+        body.quiz-active * {
+            user-select: none !important;
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+        }
+
+        body.quiz-active input,
+        body.quiz-active textarea,
+        body.quiz-active button {
+            user-select: auto !important;
+            -webkit-user-select: auto !important;
+        }
+
+        .anti-cheat-note {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #fff8e1;
+            color: #6b4f00;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .timer {
+            min-width: 120px;
+        }
+
+        .timer.finished {
+            background: #991b1b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="topbar-title">E-Lit Lab — Pretest Literasi Energi</div>
+        <div class="topbar-progress" id="topProgress">Belum dimulai</div>
+    </header>
+
+    <main class="page">
+
+        <!-- HALAMAN IDENTITAS -->
+        <section class="intro-card" id="introScreen">
+            <h1>Pretest Literasi Energi</h1>
+
+            <p>
+                Bacalah setiap soal dengan teliti dan tuliskan jawabanmu pada kolom yang tersedia.
+                Soal diberikan satu per satu. Setiap soal memiliki
+                durasi <strong>180 detik</strong>. Setelah jawaban selesai ditulis, tekan tombol
+                <strong>Soal Berikutnya</strong>.
+            </p>
+
+            <div class="name-box">
+                <label for="studentName">Nama Siswa</label>
+                <input
+                    type="text"
+                    id="studentName"
+                    placeholder="Masukkan nama lengkap"
+                    autocomplete="name"
+                >
+            </div>
+
+            <button class="start-button" onclick="startTest()">
+                Mulai Pretest
+            </button>
+        </section>
+
+        <!-- HALAMAN SOAL -->
+        <section class="question-card hidden" id="quizScreen">
+            <div class="question-header">
+                <div class="question-number" id="questionNumber">
+                    Soal 1 dari 6
+                </div>
+
+                <div class="timer" id="timer">
+                    03:00
+                </div>
+            </div>
+
+            <div class="question-body">
+                <div id="questionContent"></div>
+            </div>
+
+            <div class="question-footer">
+                <button class="next-button" id="nextButton" onclick="nextQuestion()">
+                    Soal Berikutnya →
+                </button>
+            </div>
+        </section>
+
+        <!-- HALAMAN HASIL -->
+        <section class="result-card hidden" id="resultScreen">
+            <h1>Pretest Selesai</h1>
+
+            <p id="resultGreeting"></p>
+
+            <div class="score-box">
+                <span>Jawaban telah dikirim</span>
+                <span class="score" id="finalScore">✓</span>
+                <span id="scoreDetail">Nilai akan dikoreksi oleh guru.</span>
+            </div>
+
+            <h2>Rekap Jawaban</h2>
+
+            <table class="result-table">
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Jawaban Kamu</th>
+                    </tr>
+                </thead>
+                <tbody id="resultBody"></tbody>
+            </table>
+
+            <div class="result-actions">
+                <button class="restart-button" onclick="restartTest()">
+                    Kerjakan Ulang
+                </button>
+
+                <a class="secondary-button" href="index.html">
+                    Kembali ke Beranda
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /*
+         * ============================================================
+         * DATA SOAL
+         * Sumber: PRETEST ESSAY.docx yang diberikan.
+         * ============================================================
+         */
+        const questions = [
+    {
+        number: 1,
+        text: `Sebuah desa berada di daerah perbukitan. Pada siang hari, daerah tersebut mendapat sinar matahari cukup kuat. Namun, kebutuhan listrik terbesar terjadi pada malam hari karena digunakan untuk penerangan rumah, pompa air, dan kegiatan warga. Desa juga memiliki sungai dengan aliran yang cukup deras sepanjang tahun.
+
+Berdasarkan kondisi tersebut, sumber energi terbarukan apa yang paling berpotensi dimanfaatkan untuk memenuhi kebutuhan listrik desa? Jelaskan perubahan energi yang terjadi pada sumber energi tersebut hingga menghasilkan energi listrik, serta jelaskan mengapa sumber energi tersebut paling sesuai dengan kondisi desa.`
+    },
+    {
+        number: 2,
+        text: `Perhatikan ketiga grafik berikut!\n\nKetiga grafik tersebut menunjukkan hubungan antara waktu dan kecepatan angin yang ada pada tiga daerah yang berbeda. Setiap daerah memiliki karakteristik kondisi angin yang berbeda sehingga pola hubungan waktu terhadap kecepatan angin yang dihasilkan juga berbeda. Berdasarkan ketiga grafik tersebut, daerah manakah yang paling sesuai untuk Pembangunan PLTB (Pembangkit Listrik Tenaga Bayu)? Pilih salah satu daerah dan jelaskan alasanmu!`,
+        image: "grafik-pltb.png"
+    },
+    {
+        number: 3,
+        text: `Sebuah kelompok siswa ingin mengetahui pengaruh jumlah sudu turbin air terhadap daya listrik yang dihasilkan. Mereka menguji tiga turbin dengan 3, 5, dan 7 sudu/bilah. Namun, setiap turbin diuji menggunakan debit air yang berbeda, yakni 3 sudu diuji menggunakan debit air 2 L/s, turbin 5 sudu menggunakan debit 3 L/s, dan turbin 7 sudu menggunakan debit 4 L/s. Hasil percobaan menunjukkan turbin dengan 7 sudu yang menghasilkan daya terbesar. Berdasarkan hasil tersebut, kelompok menyimpulkan bahwa semakin banyak jumlah sudu, maka semakin besar daya listrik yang dihasilkan.
+
+Evaluasilah apakah kesimpulan kelompok tersebut sudah dapat dipercaya atau tidak. Jelaskan alasanmu berdasarkan rancangan percobaan, kemudian rancanglah perbaikan percobaan yang lebih tepat untuk mengetahui pengaruh jumlah sudu terhadap daya listrik. Jelaskan variabel yang harus diubah, yang harus dibuat tetap, dan data yang perlu diukur.`
+    },
+    {
+        number: 4,
+        text: `Pengelola sebuah taman edukasi ingin mengurangi penggunaan listrik pada sore hingga malam hari. Mereka mencatat penggunaan tiga peralatan selama satu hari.
+ Lampu taman: daya 40 W, digunakan 8 jam.
+ Kipas: daya 80 W, digunakan 4 jam.
+ Pompa air: daya 200 W, digunakan 2 jam.
+
+Berdasarkan data tersebut, hitung energi listrik yang digunakan oleh masing-masing peralatan dalam satu hari. Peralatan mana yang menggunakan energi listrik paling besar? Jelaskan mengapa peralatan dengan daya paling besar belum tentu menjadi peralatan yang menggunakan energi paling banyak.`
+    },
+    {
+        number: 5,
+        text: `James ingin mengetahui pengaruh luas panel surya terhadap daya listrik yang dihasilkan. Ia memiliki tiga panel surya berukuran 0,5 m², 1 m², dan 1,5 m², sebuah wattmeter, multimeter, kabel, dan penyangga panel. James menguji ketiga panel pada hari yang sama, tetapi panel 0,5 m² diuji pukul 08.00, panel 1 m² pukul 12.00, dan panel 1,5 m² pukul 15.00. Hasil pengukuran menunjukkan panel 1,5 m² menghasilkan daya paling besar. James kemudian menyimpulkan bahwa semakin besar luas panel, semakin besar daya listrik yang dihasilkan.
+
+Jika kamu diminta memperbaiki percobaan James, bagaimana rancangan pengujian yang akan kamu lakukan agar pengaruh luas panel terhadap daya listrik dapat diketahui dengan lebih adil? Jelaskan variabel yang harus dibuat tetap dan variabel yang harus diubah dan cara pengambilan datanya. Setelah itu, evaluasilah apakah kesimpulan James sudah dapat dianggap kuat, jelaskan alasanmu!`
+    },
+    {
+        number: 6,
+        text: `SMA Nusa Bangsa mencatat kebutuhan dan kondisi sumber energi berikut selama satu hari.
+
+Berdasarkan data tersebut, ubahlah informasi pada tabel menjadi rekomendasi sederhana mengenai pemnafaatan sumber energi yang dapat digunakan di sekolah. Jelaskan alasanmu berdasarkan pola kebutuhan listrik dan ketersediaan sumber energi sepanjang hari!`,
+        table: {
+            headers: ["Waktu", "Kebutuhan listrik (kWh)", "Intensitas matahari"],
+            rows: [
+                ["Pagi (07.00-10.00)", "4", "Tinggi"],
+                ["Siang (10.00-15.00)", "8", "Sangat tinggi"],
+                ["Sore (15.00-18.00)", "5", "Menurun, angin cukup kuat"],
+                ["Malam (18.00-21.00)", "7", "Tidak ada cahaya matahari, angin masih tersedia"]
+            ]
+        }
+    }
+];
+
+        /*
+         * ============================================================
+         * KONFIGURASI WAKTU
+         * ============================================================
+         * 180 detik PER SOAL.
+         *
+         * Timer menggunakan deadline berbasis Date.now(), bukan hanya
+         * menghitung setInterval. Jadi ketika siswa pindah tab,
+         * minimize browser, atau keluar sementara, waktu tetap berjalan.
+         *
+         * localStorage juga dipakai agar deadline dan jawaban tetap
+         * tersimpan ketika halaman direfresh/ditutup lalu dibuka kembali
+         * pada browser/perangkat yang sama.
+         */
+        const QUESTION_TIME_SECONDS = 180;
+        const STORAGE_KEY = "elitlab_pretest_session_v2";
+
+        let currentQuestion = 0;
+        let studentAnswers = new Array(questions.length).fill(null);
+        let studentName = "";
+        let timerInterval = null;
+        let questionDeadline = null;
+        let testStarted = false;
+        let timeUpHandling = false;
+
+        function saveSession() {
+            if (!testStarted) return;
+
+            const session = {
+                studentName,
+                currentQuestion,
+                studentAnswers,
+                questionDeadline,
+                testStarted: true
+            };
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+        }
+
+        function loadSession() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return null;
+
+                const session = JSON.parse(raw);
+
+                if (
+                    !session ||
+                    !session.testStarted ||
+                    !session.studentName ||
+                    !Array.isArray(session.studentAnswers)
+                ) {
+                    return null;
+                }
+
+                return session;
+            } catch (error) {
+                return null;
+            }
+        }
+
+        function clearSession() {
+            localStorage.removeItem(STORAGE_KEY);
+        }
+
+        function startTest() {
+            const input = document.getElementById("studentName");
+            const name = input.value.trim();
+
+            if (!name) {
+                alert("Silakan masukkan nama terlebih dahulu.");
+                input.focus();
+                return;
+            }
+
+            clearSession();
+
+            studentName = name;
+            currentQuestion = 0;
+            studentAnswers = new Array(questions.length).fill(null);
+            testStarted = true;
+            timeUpHandling = false;
+
+            document.body.classList.add("quiz-active");
+
+            document.getElementById("introScreen").classList.add("hidden");
+            document.getElementById("quizScreen").classList.remove("hidden");
+            document.getElementById("resultScreen").classList.add("hidden");
+
+            renderQuestion(true);
+        }
+
+        function restoreSession() {
+            const session = loadSession();
+            if (!session) return;
+
+            studentName = session.studentName;
+            currentQuestion = Math.min(
+                Math.max(Number(session.currentQuestion) || 0, 0),
+                questions.length - 1
+            );
+            studentAnswers = Array.isArray(session.studentAnswers)
+                ? session.studentAnswers
+                : new Array(questions.length).fill(null);
+
+            studentAnswers.length = questions.length;
+
+            testStarted = true;
+            timeUpHandling = false;
+
+            document.body.classList.add("quiz-active");
+
+            document.getElementById("introScreen").classList.add("hidden");
+            document.getElementById("quizScreen").classList.remove("hidden");
+            document.getElementById("resultScreen").classList.add("hidden");
+
+            /*
+             * Jika deadline sudah lewat saat halaman dibuka kembali,
+             * langsung proses waktu habis. Kalau belum, gunakan deadline
+             * yang tersimpan sehingga waktu tidak kembali menjadi 90 detik.
+             */
+            if (Number(session.questionDeadline) > 0) {
+                questionDeadline = Number(session.questionDeadline);
+            } else {
+                questionDeadline = Date.now() + QUESTION_TIME_SECONDS * 1000;
+            }
+
+            renderQuestion(false);
+        }
+
+        function renderQuestion(resetTimer = true) {
+            const question = questions[currentQuestion];
+
+            document.getElementById("questionNumber").textContent =
+                `Soal ${currentQuestion + 1} dari ${questions.length}`;
+
+            document.getElementById("topProgress").textContent =
+                `${currentQuestion + 1} / ${questions.length}`;
+
+            const content = document.getElementById("questionContent");
+
+            let html = `
+                <p class="question-text">${escapeHtml(question.text)}</p>
+            `;
+
+            if (question.image) {
+                html += `
+                    <div style="margin:20px 0;text-align:center;">
+                        <img src="${question.image}" alt="Grafik kecepatan angin pada tiga daerah" style="max-width:100%;height:auto;border-radius:12px;">
+                    </div>
+                `;
+            }
+
+            if (question.table) {
+                html += `
+                    <table class="question-table">
+                        <thead>
+                            <tr>
+                                ${question.table.headers.map(h =>
+                                    `<th>${escapeHtml(h)}</th>`
+                                ).join("")}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${question.table.rows.map(row => `
+                                <tr>
+                                    ${row.map(cell =>
+                                        `<td>${escapeHtml(cell)}</td>`
+                                    ).join("")}
+                                </tr>
+                            `).join("")}
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            html += `
+                <div class="answer-box">
+                    <label for="essayAnswer" style="display:block;font-weight:800;margin-bottom:10px;">
+                        Jawaban Kamu
+                    </label>
+                    <textarea
+                        id="essayAnswer"
+                        rows="10"
+                        placeholder="Tuliskan jawabanmu di sini..."
+                        style="width:100%;padding:15px;border:1px solid #cfd8e3;border-radius:12px;font-size:16px;line-height:1.7;resize:vertical;outline:none;"
+                        oninput="saveEssayAnswer()"
+                    >${escapeHtml(studentAnswers[currentQuestion] || "")}</textarea>
+                </div>
+            `;
+
+            content.innerHTML = html;
+
+            const nextButton = document.getElementById("nextButton");
+
+            if (currentQuestion === questions.length - 1) {
+                nextButton.textContent = "Selesai & Kirim Jawaban";
+            } else {
+                nextButton.textContent = "Soal Berikutnya →";
+            }
+
+            if (resetTimer) {
+                startQuestionTimer();
+            } else {
+                startQuestionTimer(true);
+            }
+
+            saveSession();
+        }
+
+        function saveEssayAnswer() {
+            const textarea = document.getElementById("essayAnswer");
+            if (!textarea) return;
+
+            studentAnswers[currentQuestion] = textarea.value;
+            saveSession();
+        }
+
+        function selectAnswer(index) {
+            if (!testStarted) return;
+
+            studentAnswers[currentQuestion] = index;
+
+            document.querySelectorAll(".option").forEach((option, i) => {
+                option.classList.toggle("selected", i === index);
+            });
+
+            saveSession();
+        }
+
+        function nextQuestion() {
+            if (!testStarted) return;
+
+            const textarea = document.getElementById("essayAnswer");
+            if (textarea) {
+                studentAnswers[currentQuestion] = textarea.value.trim();
+            }
+
+            if (!studentAnswers[currentQuestion]) {
+                alert("Silakan tuliskan jawaban terlebih dahulu.");
+                if (textarea) textarea.focus();
+                return;
+            }
+
+            stopTimer();
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                renderQuestion(true);
+            } else {
+                finishTest();
+            }
+        }
+
+        function startQuestionTimer(restoring = false) {
+            stopTimer();
+            timeUpHandling = false;
+
+            /*
+             * Saat pindah soal, selalu buat deadline baru 90 detik.
+             * Saat restore, gunakan deadline yang tersimpan.
+             */
+            if (!restoring) {
+                questionDeadline = Date.now() + QUESTION_TIME_SECONDS * 1000;
+            }
+
+            updateTimerDisplay();
+
+            timerInterval = setInterval(() => {
+                updateTimerDisplay();
+
+                if (Date.now() >= questionDeadline) {
+                    stopTimer();
+                    handleTimeUp();
+                }
+            }, 250);
+
+            /*
+             * Jalankan pengecekan langsung supaya jika deadline sudah
+             * terlewati ketika tab/browser dibuka kembali, soal langsung
+             * diproses tanpa menunggu interval lama.
+             */
+            if (Date.now() >= questionDeadline) {
+                stopTimer();
+                handleTimeUp();
+            }
+        }
+
+        function stopTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const timer = document.getElementById("timer");
+            if (!timer || !questionDeadline) return;
+
+            const remaining = Math.max(
+                0,
+                Math.ceil((questionDeadline - Date.now()) / 1000)
+            );
+
+            const minutes = Math.floor(remaining / 60);
+            const seconds = remaining % 60;
+
+            timer.textContent =
+                `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+            timer.classList.remove("warning", "danger", "finished");
+
+            if (remaining <= 10) {
+                timer.classList.add("danger");
+            } else if (remaining <= 30) {
+                timer.classList.add("warning");
+            }
+
+            saveSession();
+        }
+
+        function handleTimeUp() {
+            if (timeUpHandling || !testStarted) return;
+
+            timeUpHandling = true;
+
+            /*
+             * Jawaban yang sudah dipilih tetap tersimpan.
+             * Jika belum menjawab, nilainya tetap null dan soal
+             * otomatis dilewati.
+             */
+            if (currentQuestion < questions.length - 1) {
+                alert("Waktu 180 detik untuk soal ini telah habis. Kamu akan melanjutkan ke soal berikutnya.");
+
+                currentQuestion++;
+                renderQuestion(true);
+            } else {
+                alert("Waktu 180 detik untuk soal terakhir telah habis. Hasil pretest akan ditampilkan.");
+                finishTest();
+            }
+        }
+
+const ELIT_SHEETS_API = "https://script.google.com/macros/s/AKfycbw3BXEx9TugZNn_iFRMZJaBV7ddf6ECqS8b1dN_4EI-hABeWQaRDMpmmCngVHa42OM0/exec";
+
+async function kirimKeSpreadsheet(payload) {
+    try {
+        await fetch(ELIT_SHEETS_API, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        console.log("Data pretest dikirim ke Google Sheets.");
+        return true;
+
+    } catch (error) {
+        console.error("Gagal mengirim pretest:", error);
+        return false;
+    }
+}
+
+        function finishTest() {
+            stopTimer();
+
+            const textarea = document.getElementById("essayAnswer");
+            if (textarea) {
+                studentAnswers[currentQuestion] = textarea.value.trim();
+            }
+
+            testStarted = false;
+            questionDeadline = null;
+            document.body.classList.remove("quiz-active");
+
+            document.getElementById("quizScreen").classList.add("hidden");
+            document.getElementById("resultScreen").classList.remove("hidden");
+            document.getElementById("topProgress").textContent = "Selesai";
+
+            kirimKeSpreadsheet({
+                type: "pretestt",
+                nama: studentName,
+                answers: studentAnswers.map(answer => answer || ""),
+                questionCount: questions.length
+            });
+
+            document.getElementById("resultGreeting").textContent =
+                `Nama: ${studentName}. Jawaban pretest kamu sudah dikirim.`;
+
+            document.getElementById("finalScore").textContent = "✓";
+            document.getElementById("scoreDetail").textContent =
+                "Nilai akan dikoreksi oleh guru.";
+
+            const resultBody = document.getElementById("resultBody");
+            resultBody.innerHTML = "";
+
+            questions.forEach((question, index) => {
+                const row = document.createElement("tr");
+                const answer = studentAnswers[index] || "Tidak dijawab";
+
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td style="white-space:pre-line;">${escapeHtml(answer)}</td>
+                `;
+
+                resultBody.appendChild(row);
+            });
+
+            clearSession();
+        }
+
+        function restartTest() {
+            stopTimer();
+            clearSession();
+
+            studentAnswers = new Array(questions.length).fill(null);
+            currentQuestion = 0;
+            studentName = "";
+            questionDeadline = null;
+            testStarted = false;
+
+            document.body.classList.remove("quiz-active");
+
+            document.getElementById("resultScreen").classList.add("hidden");
+            document.getElementById("quizScreen").classList.add("hidden");
+            document.getElementById("introScreen").classList.remove("hidden");
+            document.getElementById("topProgress").textContent = "Belum dimulai";
+            document.getElementById("studentName").value = "";
+        }
+
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        /*
+         * ============================================================
+         * ANTI-COPY / ANTI-PRINT DASAR
+         * ============================================================
+         * Catatan penting:
+         * Browser tidak menyediakan cara yang benar-benar bisa menjamin
+         * screenshot OS tidak dapat dilakukan. Yang bisa dilakukan dari
+         * halaman web adalah menghambat copy, klik kanan, seleksi teks,
+         * drag, print, dan beberapa shortcut umum.
+         */
+
+        document.addEventListener("contextmenu", function(event) {
+            if (testStarted) {
+                event.preventDefault();
+            }
+        });
+
+        document.addEventListener("dragstart", function(event) {
+            if (testStarted) {
+                event.preventDefault();
+            }
+        });
+
+        document.addEventListener("selectstart", function(event) {
+            if (testStarted) {
+                event.preventDefault();
+            }
+        });
+
+        document.addEventListener("keydown", function(event) {
+            if (!testStarted) return;
+
+            const key = event.key.toLowerCase();
+            const ctrlOrCmd = event.ctrlKey || event.metaKey;
+
+            /*
+             * Blok shortcut yang umum dipakai untuk menyalin,
+             * melihat source, menyimpan, mencetak, atau membuka
+             * developer tools.
+             */
+            if (
+                (ctrlOrCmd && ["c", "x", "u", "s", "p"].includes(key)) ||
+                (ctrlOrCmd && event.shiftKey && ["i", "j", "c"].includes(key)) ||
+                key === "f12"
+            ) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+
+            /*
+             * PrintScreen tidak dapat dijamin dicegah oleh JavaScript.
+             * Beberapa browser hanya mengizinkan kita mendeteksi tombolnya,
+             * bukan membatalkan kemampuan sistem operasi mengambil screenshot.
+             */
+            if (event.key === "PrintScreen") {
+                event.preventDefault();
+            }
+        });
+
+        /*
+         * Jangan pause timer ketika visibility berubah.
+         * Deadline tetap menggunakan jam aktual sehingga pindah tab,
+         * minimize, atau keluar sementara tidak menghentikan waktu.
+         */
+        document.addEventListener("visibilitychange", function() {
+            if (testStarted) {
+                updateTimerDisplay();
+
+                if (Date.now() >= questionDeadline) {
+                    stopTimer();
+                    handleTimeUp();
+                }
+            }
+        });
+
+        /*
+         * Coba pulihkan sesi yang masih aktif setelah refresh/reopen.
+         */
+        window.addEventListener("load", function() {
+            restoreSession();
+        });
+
+        /*
+         * Simpan sesi ketika halaman hendak ditinggalkan.
+         * Timer TIDAK dihentikan.
+         */
+        window.addEventListener("pagehide", function() {
+            if (testStarted) {
+                saveSession();
+            }
+        });
+
+    </script>
+
+</body>
+</html>
