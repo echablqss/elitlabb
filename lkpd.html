@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LKPD Digital | Proyek Eco-Gazebo</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    color:#172b4d;
+    background:#dfe7df;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+        linear-gradient(
+            rgba(20,55,38,.54),
+            rgba(20,55,38,.54)
+        ),
+        url("bg-energi-new.gif") center/cover no-repeat;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    background:rgba(255,255,255,.12);
+    pointer-events:none;
+}
+
+/* =========================
+   TOPBAR
+========================= */
+
+.topbar{
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    padding:14px 5%;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+
+    background:rgba(229,37,37,.96);
+    color:#fff;
+
+    box-shadow:0 5px 18px rgba(0,0,0,.18);
+
+    backdrop-filter:blur(8px);
+}
+
+.brand{
+    font-weight:900;
+    font-size:20px;
+}
+
+.progress{
+    font-size:13px;
+    font-weight:800;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.page{
+    width:min(1120px,94%);
+    margin:32px auto 60px;
+}
+
+.sheet{
+    background:rgba(255,255,255,.97);
+    border-radius:28px;
+
+    box-shadow:
+        0 18px 55px rgba(0,0,0,.20);
+
+    overflow:hidden;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    padding:45px 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff,
+            #f5faf5
+        );
+
+    border-bottom:1px solid #e2e8e3;
+}
+
+.hero h1{
+    margin:0 0 8px;
+    font-size:38px;
+    color:#173d2a;
+}
+
+.hero h2{
+    margin:0 0 25px;
+    color:#e52525;
+    font-size:21px;
+}
+
+.hero p{
+    line-height:1.7;
+    color:#526575;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.identity{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+    margin-top:25px;
+}
+
+.field label,
+.label{
+    display:block;
+    font-weight:800;
+    margin-bottom:7px;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select{
+    width:100%;
+
+    border:1px solid #ccd7d0;
+    border-radius:11px;
+
+    padding:11px 13px;
+
+    font:inherit;
+    color:#172b4d;
+    background:#fff;
+
+    outline:none;
+}
+
+textarea{
+    min-height:75px;
+    resize:vertical;
+    line-height:1.55;
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+    border-color:#e52525;
+
+    box-shadow:
+        0 0 0 3px rgba(229,37,37,.09);
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.section{
+    padding:38px 50px;
+    border-bottom:1px solid #e7ece8;
+}
+
+.section:last-child{
+    border-bottom:0;
+}
+
+.section-title{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.badge{
+    min-width:48px;
+    height:48px;
+
+    border-radius:14px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:#ffe1e1;
+    color:#c51f1f;
+
+    font-weight:900;
+}
+
+.section-title h2{
+    margin:2px 0 4px;
+    color:#173d2a;
+}
+
+.section-title p{
+    margin:0;
+    color:#68788a;
+}
+
+.sub-title{
+    color:#e52525;
+    font-size:19px;
+    margin:28px 0 14px;
+}
+
+/* =========================
+   CONTENT BOX
+========================= */
+
+.instructions{
+    background:#f6f9f6;
+    border-left:5px solid #e52525;
+
+    padding:18px 20px;
+
+    border-radius:12px;
+}
+
+.instructions ol{
+    margin:0;
+    padding-left:22px;
+}
+
+.instructions li{
+    margin:7px 0;
+    line-height:1.55;
+}
+
+.dilemma{
+    background:#f8fbf8;
+
+    border:1px solid #dfe8e1;
+
+    border-radius:16px;
+
+    padding:18px;
+
+    line-height:1.65;
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.table-wrap{
+    overflow-x:auto;
+    margin:15px 0 24px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+th,
+td{
+    border:1px solid #cbd7cf;
+    padding:11px;
+    vertical-align:top;
+}
+
+th{
+    background:#eef4ef;
+    font-weight:800;
+}
+
+td input,
+td textarea{
+    min-width:90px;
+}
+
+/* =========================
+   CHECKBOX / RADIO
+========================= */
+
+.check-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.check{
+    display:flex;
+    align-items:center;
+    gap:9px;
+
+    padding:12px 14px;
+
+    border:1px solid #d8e1da;
+    border-radius:11px;
+
+    background:#fff;
+}
+
+.check input{
+    accent-color:#e52525;
+}
+
+/* =========================
+   ANSWER
+========================= */
+
+.answer-block{
+    margin:14px 0;
+
+    padding:15px;
+
+    border:1px dashed #c8d5cc;
+    border-radius:13px;
+
+    background:#fbfdfb;
+}
+
+.answer-block .question{
+    font-weight:800;
+    line-height:1.55;
+    margin-bottom:9px;
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid-4{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:12px;
+}
+
+.compact{
+    min-height:45px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.savebar{
+    position:sticky;
+    bottom:15px;
+    z-index:900;
+
+    display:flex;
+    justify-content:center;
+    gap:12px;
+
+    padding:10px;
+
+    pointer-events:none;
+}
+
+.btn{
+    pointer-events:auto;
+
+    border:0;
+    border-radius:12px;
+
+    padding:13px 20px;
+
+    font-weight:900;
+    cursor:pointer;
+
+    background:#e52525;
+    color:#fff;
+
+    box-shadow:
+        0 8px 20px rgba(0,0,0,.16);
+
+    transition:.2s ease;
+}
+
+.btn:hover{
+    transform:translateY(-1px);
+}
+
+.btn:disabled{
+    opacity:.55;
+    cursor:not-allowed;
+    transform:none;
+}
+
+.btn.secondary{
+    background:#173d2a;
+}
+
+.btn.light{
+    background:#eef3ef;
+    color:#173d2a;
+}
+
+/* =========================
+   STATUS
+========================= */
+
+.status{
+    text-align:center;
+
+    font-size:13px;
+    color:#526575;
+
+    margin:8px 0 18px;
+}
+
+.note{
+    margin:15px 0;
+
+    padding:13px 16px;
+
+    border-radius:12px;
+
+    background:#fff8e1;
+    color:#6b4f00;
+
+    line-height:1.5;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    padding:25px 50px 45px;
+
+    background:#f4f8f4;
+
+    text-align:center;
+
+    color:#667587;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:800px){
+
+    .hero,
+    .section,
+    .footer{
+        padding:30px 22px;
+    }
+
+    .identity,
+    .grid-4{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .check-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:29px;
+    }
+
+    .topbar{
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .savebar{
+        flex-wrap:wrap;
+    }
+}
+
+@media(max-width:520px){
+
+    .identity,
+    .grid-4{
+        grid-template-columns:1fr;
+    }
+
+    .savebar{
+        flex-direction:column;
+    }
+
+    .btn{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+
+
+<body>
+
+<header class="topbar">
+    <div class="brand">E-Lit Lab — LKPD Digital</div>
+    <div class="progress" id="progress">Studio Inovasi</div>
+</header>
+
+<main class="page">
+<div class="sheet">
+
+<section class="hero">
+    <h1>LKPD</h1>
+    <h2>Merancang Solusi Energi Terbarukan untuk SMA Artemis</h2>
+    <p><strong>Energi Terbarukan Berbasis Dilemma-STEAM</strong></p>
+
+    <div class="identity">
+        <div class="field">
+            <label for="namaKelompok">Nama Kelompok :</label>
+            <input id="namaKelompok" type="text" placeholder="Masukkan nama kelompok">
+        </div>
+
+        <div class="field">
+            <label for="kelas">Kelas :</label>
+            <input id="kelas" type="text" placeholder="Masukkan kelas">
+        </div>
+
+        <div class="field" style="grid-column:1/-1">
+            <label for="anggota">Anggota :</label>
+            <textarea id="anggota" placeholder="1.&#10;2.&#10;3.&#10;4."></textarea>
+        </div>
+
+        <div class="field" style="grid-column:1/-1">
+            <label for="tanggal">Tanggal :</label>
+            <input id="tanggal" type="text" placeholder="Masukkan tanggal">
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <div class="badge">A</div>
+        <div><h2>TUJUAN PEMBELAJARAN</h2></div>
+    </div>
+
+    <p>Setelah menyelesaikan kegiatan dalam LKPD, peserta didik diharapkan mampu:</p>
+    <ol>
+        <li>Menganalisis potensi sumber energi terbarukan berdasarkan kondisi suatu wilayah.</li>
+        <li>Mengevaluasi dilema teknis dan dampak ekologis pemanfaatan energi terbarukan.</li>
+        <li>Menganalisis hubungan antara daya, energi, dan efisiensi.</li>
+        <li>Merancang dan mengevaluasi solusi sistem energi terbarukan berdasarkan dilema dan STEAM.</li>
+    </ol>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <div class="badge">B</div>
+        <div><h2>PETUNJUK KEGIATAN</h2></div>
+    </div>
+
+    <div class="instructions">
+        <ol>
+            <li>Kerjakan LKPD secara berkelompok.</li>
+            <li>Gunakan hasil analisis dari tahap <em>Exploration</em> sebagai dasar kegiatan.</li>
+            <li>Tentukan sumber energi yang menjadi pilihan awal kelompok.</li>
+            <li>Lakukan penyelidikan pada Virtual Lab sesuai dengan pilihan energi kelompok.</li>
+            <li>Catat hasil penyelidikan pada tabel.</li>
+            <li>Buat dan analisis grafik berdasarkan data yang diperoleh.</li>
+            <li>Gunakan hasil Virtual Lab bersama data SMA Artemis untuk mengevaluasi pilihan awal.</li>
+            <li>Tentukan keputusan akhir kelompok.</li>
+            <li>Rancang pemanfaatan sumber energi yang dipilih untuk membantu kebutuhan listrik SMA Artemis.</li>
+            <li>Gunakan perhitungan untuk memperkirakan daya yang dihasilkan oleh rancangan.</li>
+            <li>Gunakan AI Artemis apabila kelompok membutuhkan bantuan untuk memahami data atau mempertimbangkan rancangan.</li>
+            <li>Sajikan hasil akhir dalam bentuk infografis.</li>
+        </ol>
+    </div>
+</section>
+
+<section class="section" id="kegiatan1">
+    <div class="section-title">
+        <div class="badge">1</div>
+        <div>
+            <h2>MENENTUKAN PILIHAN AWAL</h2>
+            <p>Menentukan sumber energi berdasarkan informasi awal</p>
+        </div>
+    </div>
+
+    <p><strong>Sumber energi pilihan awal:</strong></p>
+    <div class="check-grid">
+        <label class="check"><input type="radio" name="sumberAwal" value="Energi Matahari"> Energi Matahari</label>
+        <label class="check"><input type="radio" name="sumberAwal" value="Energi Angin"> Energi Angin</label>
+        <label class="check"><input type="radio" name="sumberAwal" value="Energi Air"> Energi Air</label>
+    </div>
+
+    <div class="answer-block">
+        <div class="question">Mengapa kelompok kalian memilih sumber energi tersebut?</div>
+        <textarea data-field="alasanAwal"></textarea>
+    </div>
+
+    <div class="note">
+        <strong>Perhatian:</strong> Pilihan ini merupakan dugaan awal, bukan keputusan akhir.
+        Hasil penyelidikan akan digunakan untuk mengevaluasi pilihan tersebut.
+    </div>
+</section>
+
+<section class="section" id="penyelidikan">
+    <div class="section-title">
+        <div class="badge">2</div>
+        <div>
+            <h2>PENYELIDIKAN VIRTUAL LAB</h2>
+            <p>Menyelidiki hubungan kondisi sumber energi dengan daya listrik</p>
+        </div>
+    </div>
+
+    <h3 class="sub-title">Langkah Penyelidikan</h3>
+    <div class="instructions">
+        <ol>
+            <li>Buka section Virtual Lab pada E-Lit Lab.</li>
+            <li>Pilih simulasi sesuai dengan sumber energi pilihan awal kelompok.</li>
+            <li>Tentukan variabel yang akan diubah, variabel yang diamati, dan variabel yang dikontrol.</li>
+            <li>Ubah variabel yang diteliti secara bertahap.</li>
+            <li>Pertahankan variabel lain agar kondisi percobaan dapat dibandingkan.</li>
+            <li>Lakukan minimal empat kali percobaan.</li>
+            <li>Catat kondisi sumber energi dan daya listrik yang dihasilkan.</li>
+        </ol>
+    </div>
+
+    <h3 class="sub-title">A. Menentukan Variabel</h3>
+    <div class="grid-4">
+        <div class="field">
+            <label>Variabel yang diubah</label>
+            <input data-field="variabelDiubah">
+        </div>
+        <div class="field">
+            <label>Variabel yang diamati</label>
+            <input data-field="variabelDiamati">
+        </div>
+        <div class="field">
+            <label>Variabel yang dikontrol</label>
+            <input data-field="variabelDikontrol">
+        </div>
+        <div class="field">
+            <label>Interval pengamatan</label>
+            <input data-field="intervalPengamatan" placeholder="Contoh: 1 jam">
+        </div>
+    </div>
+
+    <h3 class="sub-title">B. Data Hasil Penyelidikan</h3>
+
+    <h4>Jika memilih Energi Matahari</h4>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Percobaan</th>
+                    <th>Intensitas cahaya (W/m²)</th>
+                    <th>Luas panel (m²)</th>
+                    <th>Daya listrik (W)</th>
+                    <th>Energi output (Wh)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td><input data-field="surya1I"></td><td><input data-field="surya1A"></td><td><input data-field="surya1P"></td><td><input data-field="surya1E"></td></tr>
+                <tr><td>2</td><td><input data-field="surya2I"></td><td><input data-field="surya2A"></td><td><input data-field="surya2P"></td><td><input data-field="surya2E"></td></tr>
+                <tr><td>3</td><td><input data-field="surya3I"></td><td><input data-field="surya3A"></td><td><input data-field="surya3P"></td><td><input data-field="surya3E"></td></tr>
+                <tr><td>4</td><td><input data-field="surya4I"></td><td><input data-field="surya4A"></td><td><input data-field="surya4P"></td><td><input data-field="surya4E"></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Jika memilih Energi Angin</h4>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Percobaan</th>
+                    <th>Kecepatan angin (m/s)</th>
+                    <th>Luas turbin (m²)</th>
+                    <th>Daya listrik (W)</th>
+                    <th>Energi output (Wh)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td><input data-field="angin1v"></td><td><input data-field="angin1A"></td><td><input data-field="angin1P"></td><td><input data-field="angin1E"></td></tr>
+                <tr><td>2</td><td><input data-field="angin2v"></td><td><input data-field="angin2A"></td><td><input data-field="angin2P"></td><td><input data-field="angin2E"></td></tr>
+                <tr><td>3</td><td><input data-field="angin3v"></td><td><input data-field="angin3A"></td><td><input data-field="angin3P"></td><td><input data-field="angin3E"></td></tr>
+                <tr><td>4</td><td><input data-field="angin4v"></td><td><input data-field="angin4A"></td><td><input data-field="angin4P"></td><td><input data-field="angin4E"></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Jika memilih Energi Air</h4>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Percobaan</th>
+                    <th>Debit air (m³/s)</th>
+                    <th>Ketinggian/head (m)</th>
+                    <th>Daya listrik (W)</th>
+                    <th>Energi output (Wh)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td><input data-field="air1Q"></td><td><input data-field="air1h"></td><td><input data-field="air1P"></td><td><input data-field="air1E"></td></tr>
+                <tr><td>2</td><td><input data-field="air2Q"></td><td><input data-field="air2h"></td><td><input data-field="air2P"></td><td><input data-field="air2E"></td></tr>
+                <tr><td>3</td><td><input data-field="air3Q"></td><td><input data-field="air3h"></td><td><input data-field="air3P"></td><td><input data-field="air3E"></td></tr>
+                <tr><td>4</td><td><input data-field="air4Q"></td><td><input data-field="air4h"></td><td><input data-field="air4P"></td><td><input data-field="air4E"></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="answer-block">
+        <div class="question">Berdasarkan data Virtual Lab, buatlah grafik hubungan antara variabel kondisi sumber energi dan daya listrik yang dihasilkan.</div>
+        <div class="grid-4">
+            <div class="field">
+                <label>Variabel pada sumbu X</label>
+                <input data-field="grafikX">
+            </div>
+            <div class="field">
+                <label>Variabel pada sumbu Y</label>
+                <input data-field="grafikY">
+            </div>
+        </div>
+    </div>
+
+    <h3 class="sub-title">C. Analisis Grafik</h3>
+
+    <div class="answer-block">
+        <div class="question">1. Bagaimana pola hubungan antara kondisi sumber energi dan daya listrik berdasarkan grafik? Apakah mengalami kenaikan atau penurunan? Jelaskan.</div>
+        <textarea data-field="analisisGrafik1"></textarea>
+    </div>
+
+    <div class="answer-block">
+        <div class="question">2. Berdasarkan hasil Virtual Lab, ketika kondisi sumber energi meningkat, daya listrik yang dihasilkan cenderung bagaimana? Tuliskan bukti dari hasil percobaan.</div>
+        <textarea data-field="analisisGrafik2"></textarea>
+    </div>
+</section>
+
+<section class="section" id="solusi">
+    <div class="section-title">
+        <div class="badge">3</div>
+        <div>
+            <h2>SOLUSI DILEMA SMA ARTEMIS</h2>
+            <p>Menggunakan dua sumber bukti untuk menentukan dan merancang solusi</p>
+        </div>
+    </div>
+
+    <div class="dilemma">
+        <p>
+            <strong>SMA Artemis ingin mulai memanfaatkan energi terbarukan untuk membantu memenuhi kebutuhan listrik sekolah.</strong>
+        </p>
+        <p>
+            Sekolah memiliki beberapa pilihan sumber energi, yaitu energi matahari, angin, dan air.
+            Setiap sumber energi memiliki kondisi penggunaan yang berbeda. Sekolah meminta bantuan
+            untuk menentukan sumber energi yang paling sesuai.
+        </p>
+        <p>
+            Saat ini terdapat dua sumber bukti yang dapat digunakan, yaitu data hasil penyelidikan
+            Virtual Lab dan data kondisi SMA Artemis yang tertera pada halaman
+            <strong>Exploration</strong> E-Lit Lab. Gunakan kedua bukti tersebut untuk mengevaluasi
+            pilihan kelompok.
+        </p>
+    </div>
+
+    <h3 class="sub-title">A. Keputusan Akhir</h3>
+
+    <div class="answer-block">
+        <div class="question">Kelompok kami memilih sumber energi:</div>
+        <input data-field="keputusanAkhir">
+    </div>
+
+    <div class="answer-block">
+        <div class="question">Data yang ditemukan dan penjelasannya:</div>
+        <textarea data-field="dataKeputusan"></textarea>
+    </div>
+
+    <div class="answer-block">
+        <div class="question">Kelebihan dan keterbatasan:</div>
+        <textarea data-field="kelebihanKeterbatasan"></textarea>
+    </div>
+
+    <div class="answer-block">
+        <div class="question">Proses perubahan sumber energi yang dipilih menjadi energi listrik:</div>
+        <textarea data-field="prosesKonversi"></textarea>
+    </div>
+
+    <h3 class="sub-title">B. Menentukan Rancangan</h3>
+
+    <div class="answer-block">
+        <div class="question">1. Sumber energi yang digunakan:</div>
+        <input data-field="rancanganSumber">
+    </div>
+
+    <div class="answer-block">
+        <div class="question">2. Teknologi yang digunakan:</div>
+        <input data-field="rancanganTeknologi">
+    </div>
+
+    <div class="answer-block">
+        <div class="question">3. Kebutuhan listrik SMA Artemis yang ingin dibantu:</div>
+        <textarea data-field="rancanganKebutuhan"></textarea>
+    </div>
+
+    <div class="answer-block">
+        <div class="question">4. Lokasi pemasangan dan alasannya:</div>
+        <textarea data-field="rancanganLokasi"></textarea>
+    </div>
+
+    <p>
+        Gunakan perhitungan untuk memperkirakan daya yang dapat dihasilkan oleh rancangan.
+        Kalian dapat mempertimbangkan perubahan pada ukuran atau kapasitas sistem, kebutuhan listrik
+        yang dibantu, jumlah peralatan, lokasi pemanfaatan, dan kondisi sumber energi.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th>Parameter</th><th>Nilai</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Kondisi sumber energi (intensitas cahaya, debit air, atau kecepatan angin)</td>
+                    <td><input data-field="parameterKondisi"></td>
+                </tr>
+                <tr>
+                    <td>Pukul</td>
+                    <td><input data-field="parameterWaktu"></td>
+                </tr>
+                <tr>
+                    <td>Efisiensi</td>
+                    <td><input data-field="parameterEfisiensi"></td>
+                </tr>
+                <tr>
+                    <td>Parameter lain (luas panel, luas bilah, atau tinggi jatuh air)</td>
+                    <td><input data-field="parameterLain"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Perhitungan Daya</h4>
+    <div class="note">
+        <strong>Gunakan rumus sesuai sumber energi yang dipilih.</strong><br>
+        Matahari: P₍in₎ = I × A &nbsp;&nbsp; dan &nbsp;&nbsp; P₍out₎ = P₍in₎ × η<br>
+        Angin: P₍in₎ = ½ × ρ × A × v³ &nbsp;&nbsp; dan &nbsp;&nbsp; P₍out₎ = P₍in₎ × η<br>
+        Air: P₍in₎ = ρ × Q × g × h &nbsp;&nbsp; dan &nbsp;&nbsp; P₍out₎ = P₍in₎ × η
+    </div>
+
+    <div class="answer-block">
+        <div class="question">1. Daya masukan:</div>
+        <textarea data-field="dayaMasukanManual" placeholder="Tuliskan substitusi dan hasil perhitungan."></textarea>
+    </div>
+
+    <div class="answer-block">
+        <div class="question">2. Daya keluaran:</div>
+        <textarea data-field="dayaKeluaranManual" placeholder="Tuliskan Pout = Pin × η dan hasilnya."></textarea>
+    </div>
+
+    <div class="answer-block">
+        <div class="question">Hasil daya keluaran:</div>
+        <div class="grid-4">
+            <input data-field="dayaKeluaranHasil" placeholder="... W">
+            <input data-field="dayaKeluaranWaktu" placeholder="... WIB">
+        </div>
+    </div>
+
+    <h3 class="sub-title">C. Menentukan Pemanfaatan dan Distribusi Daya</h3>
+    <p>
+        Tentukan peralatan yang ingin dibantu oleh sistem kalian. Sesuaikan dengan daya yang dihasilkan
+        oleh sistem. Tidak harus membantu seluruh peralatan.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Peralatan</th>
+                    <th>Jumlah</th>
+                    <th>Daya peralatan (W)</th>
+                    <th>Rentang waktu</th>
+                    <th>Total daya (W)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Lampu kelas</td><td><input data-field="lampuJumlah" type="number" min="0"></td>
+                    <td>20</td><td>08.00–16.00</td><td><input data-field="lampuTotal"></td>
+                </tr>
+                <tr>
+                    <td>Kipas</td><td><input data-field="kipasJumlah" type="number" min="0"></td>
+                    <td>45</td><td>10.00–15.00</td><td><input data-field="kipasTotal"></td>
+                </tr>
+                <tr>
+                    <td>Komputer</td><td><input data-field="komputerJumlah" type="number" min="0"></td>
+                    <td>100</td><td>08.00–14.00</td><td><input data-field="komputerTotal"></td>
+                </tr>
+                <tr>
+                    <td>Pompa air</td><td><input data-field="pompaJumlah" type="number" min="0"></td>
+                    <td>250</td><td>08.00–09.00 dan 14.00–15.00</td><td><input data-field="pompaTotal"></td>
+                </tr>
+                <tr>
+                    <th colspan="4">Total kebutuhan daya</th>
+                    <td><input data-field="totalKebutuhanDaya"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4>Perbandingan Daya pada Setiap Waktu</h4>
+    <p>
+        Data daya keluaran berbeda pada setiap rentang waktu dan dapat dilihat dari hasil Virtual Lab
+        atau data kondisi SMA Artemis.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Waktu</th>
+                    <th>Daya keluaran sistem (W)</th>
+                    <th>Total kebutuhan daya (W)</th>
+                    <th>Mencukupi / Tidak</th>
+                    <th>Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>08.00</td><td><input data-field="w08out"></td><td><input data-field="w08need"></td><td><input data-field="w08cukup"></td><td><input data-field="w08ket"></td></tr>
+                <tr><td>09.00</td><td><input data-field="w09out"></td><td><input data-field="w09need"></td><td><input data-field="w09cukup"></td><td><input data-field="w09ket"></td></tr>
+                <tr><td>10.00</td><td><input data-field="w10out"></td><td><input data-field="w10need"></td><td><input data-field="w10cukup"></td><td><input data-field="w10ket"></td></tr>
+                <tr><td>11.00</td><td><input data-field="w11out"></td><td><input data-field="w11need"></td><td><input data-field="w11cukup"></td><td><input data-field="w11ket"></td></tr>
+                <tr><td>12.00</td><td><input data-field="w12out"></td><td><input data-field="w12need"></td><td><input data-field="w12cukup"></td><td><input data-field="w12ket"></td></tr>
+                <tr><td>13.00</td><td><input data-field="w13out"></td><td><input data-field="w13need"></td><td><input data-field="w13cukup"></td><td><input data-field="w13ket"></td></tr>
+                <tr><td>14.00</td><td><input data-field="w14out"></td><td><input data-field="w14need"></td><td><input data-field="w14cukup"></td><td><input data-field="w14ket"></td></tr>
+                <tr><td>15.00</td><td><input data-field="w15out"></td><td><input data-field="w15need"></td><td><input data-field="w15cukup"></td><td><input data-field="w15ket"></td></tr>
+                <tr><td>16.00</td><td><input data-field="w16out"></td><td><input data-field="w16need"></td><td><input data-field="w16cukup"></td><td><input data-field="w16ket"></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="note">
+        <strong>Catatan:</strong> Total kebutuhan daya disesuaikan dengan peralatan yang dipilih dan
+        waktu penggunaannya. Daya sumber energi dapat berubah pada setiap waktu sesuai dengan kondisi SMA Artemis.
+    </div>
+
+    <h4>Ayo Menghitung!</h4>
+    <p>Hitung energi listrik yang dibutuhkan berdasarkan daya peralatan dan lama penggunaannya.</p>
+    <div class="answer-block">
+        <div class="question">E = P × t</div>
+        <div class="grid-4">
+            <input data-field="energiP" placeholder="P = ... W">
+            <input data-field="energiT" placeholder="t = ... jam">
+            <input data-field="energiHitung" placeholder="E = ... × ...">
+            <input data-field="energiHasil" placeholder="E = ... Wh">
+        </div>
+        <p><strong>Energi yang dibutuhkan untuk</strong>
+            <input style="max-width:120px;display:inline-block" data-field="energiDurasi">
+            <strong>jam sebesar</strong>
+            <input style="max-width:150px;display:inline-block" data-field="energiTotal">
+            <strong>Wh.</strong>
+        </p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <div class="badge">4</div>
+        <div><h2>KESIMPULAN</h2></div>
+    </div>
+
+    <p>Tuliskan kesimpulan berdasarkan hasil penyelidikan, analisis data, dan rancangan solusi.</p>
+    <textarea data-field="kesimpulan" style="min-height:180px"></textarea>
+</section>
+
+<section class="section">
+    <div class="section-title">
+        <div class="badge">5</div>
+        <div>
+            <h2>PRODUK STUDIO INOVASI</h2>
+            <p>Infografis “Solusi Energi SMA Artemis”</p>
+        </div>
+    </div>
+
+    <p>
+        Luaran kegiatan berupa infografis sederhana yang disusun berdasarkan hasil penyelidikan,
+        analisis data, dan keputusan kelompok. Infografis dibuat secara kreatif sesuai gagasan
+        masing-masing kelompok.
+    </p>
+
+    <p><strong>Infografis memuat:</strong></p>
+    <div class="check-grid">
+        <label class="check"><input type="checkbox" data-check="produkSumber"> Sumber energi terbarukan yang dipilih</label>
+        <label class="check"><input type="checkbox" data-check="produkBukti"> Bukti atau data yang mendukung pilihan</label>
+        <label class="check"><input type="checkbox" data-check="produkRancangan"> Desain rancangan sederhana</label>
+        <label class="check"><input type="checkbox" data-check="produkDaya"> Daya yang dihasilkan</label>
+        <label class="check"><input type="checkbox" data-check="produkKebutuhan"> Kebutuhan listrik yang akan dipenuhi</label>
+        <label class="check"><input type="checkbox" data-check="produkAlasan"> Alasan pemilihan solusi</label>
+        <label class="check"><input type="checkbox" data-check="produkKeterbatasan"> Keterbatasan sumber energi</label>
+    </div>
+</section>
+
+<div class="status" id="saveStatus">Belum disimpan.</div>
+
+<div class="savebar">
+    <button class="btn light" onclick="saveDraft()">Simpan Draft</button>
+    <button class="btn" onclick="submitLKPD()">Kirim LKPD ke Spreadsheet</button>
+    <button class="btn secondary" id="reportBtn" onclick="downloadReportPDF()" disabled>Download Laporan PDF</button>
+</div>
+
+<section class="section" id="pengumpulanLKPD">
+    <div class="section-title">
+        <div class="badge">📤</div>
+        <div>
+            <h2>PENGUMPULAN LKPD</h2>
+            <p>Kumpulkan hasil pengerjaan melalui Google Drive</p>
+        </div>
+    </div>
+
+    <div class="note">
+        <strong>Langkah pengumpulan:</strong><br>
+        1. Pastikan seluruh bagian LKPD sudah selesai.<br>
+        2. Pastikan laporan LKPD sudah disimpan dalam format PDF.<br>
+        3. Klik tombol <strong>Kumpulkan LKPD di Google Drive</strong> di bawah ini.
+    </div>
+
+    <div class="answer-block" style="text-align:center;">
+        <a href="https://drive.google.com/drive/folders/1CG3ruJU8LE4ROaBVBVqvF7xwUKGXBKB_?usp=drive_link" target="_blank" rel="noopener noreferrer"
+           style="display:inline-block; padding:13px 22px; border-radius:11px; text-decoration:none; font-weight:700;">
+            📁 Kumpulkan LKPD di Google Drive
+        </a>
+    </div>
+</section>
+
+<footer class="footer">
+    <strong>E-Lit Lab — LKPD Digital</strong><br>
+    Merancang Solusi Energi Terbarukan untuk SMA Artemis
+</footer>
+
+</div>
+</main>
+
+<script>
+
+/* =====================================================
+   KONFIGURASI API
+===================================================== */
+
+/*
+    PENTING:
+    Ganti URL di bawah dengan URL WEB APP
+    Google Apps Script kamu.
+
+    Format:
+    https://script.google.com/macros/s/XXXXX/exec
+*/
+
+const ELIT_SHEETS_API =
+    "https://script.google.com/macros/s/AKfycbw3BXEx9TugZNn_iFRMZJaBV7ddf6ECqS8b1dN_4EI-hABeWQaRDMpmmCngVHa42OM0/exec";
+/* =====================================================
+   STORAGE
+===================================================== */
+
+const LKPD_STORAGE_KEY =
+    "elitlab_lkpd_digital_final_v3";
+
+
+let lkpdSubmitted = false;
+
+
+/* =====================================================
+   GET FORM DATA
+===================================================== */
+
+function getFormData(){
+
+    const namaKelompok =
+        document.getElementById("namaKelompok");
+
+    const anggota =
+        document.getElementById("anggota");
+
+    const kelas =
+        document.getElementById("kelas");
+
+
+    const data = {
+
+        namaKelompok:
+            namaKelompok
+                ? namaKelompok.value
+                : "",
+
+        anggota:
+            anggota
+                ? anggota.value
+                : "",
+
+        kelas:
+            kelas
+                ? kelas.value
+                : "",
+
+        fields:{},
+
+        checks:{},
+
+        radios:{},
+
+        timestamp:
+            new Date().toISOString()
+
+    };
+
+
+    document
+        .querySelectorAll("[data-field]")
+        .forEach(function(el){
+
+            data.fields[el.dataset.field] =
+                el.value;
+
+        });
+
+
+    document
+        .querySelectorAll("[data-check]")
+        .forEach(function(el){
+
+            data.checks[el.dataset.check] =
+                el.checked;
+
+        });
+
+
+    document
+        .querySelectorAll(
+            'input[type="radio"][name]'
+        )
+        .forEach(function(el){
+
+            if(el.checked){
+
+                data.radios[el.name] =
+                    el.value;
+
+            }
+
+        });
+
+
+    return data;
+}
+
+
+/* =====================================================
+   APPLY DATA
+===================================================== */
+
+function applyFormData(data){
+
+    if(!data){
+        return;
+    }
+
+
+    if(data.tanggal !== undefined && document.getElementById("tanggal")){
+        document.getElementById("tanggal").value = data.tanggal;
+    }
+
+    if(data.namaKelompok !== undefined){
+
+        document.getElementById(
+            "namaKelompok"
+        ).value =
+            data.namaKelompok;
+
+    }
+
+
+    if(data.anggota !== undefined){
+
+        document.getElementById(
+            "anggota"
+        ).value =
+            data.anggota;
+
+    }
+
+
+    if(data.kelas !== undefined){
+
+        document.getElementById(
+            "kelas"
+        ).value =
+            data.kelas;
+
+    }
+
+
+    if(data.fields){
+
+        Object
+            .entries(data.fields)
+            .forEach(function([key,value]){
+
+                const el =
+                    document.querySelector(
+                        '[data-field="' +
+                        CSS.escape(key) +
+                        '"]'
+                    );
+
+                if(el){
+
+                    el.value =
+                        value ?? "";
+
+                }
+
+            });
+
+    }
+
+
+    if(data.checks){
+
+        document
+            .querySelectorAll("[data-check]")
+            .forEach(function(el){
+
+                el.checked =
+                    Boolean(
+                        data.checks[
+                            el.dataset.check
+                        ]
+                    );
+
+            });
+
+    }
+
+
+    if(data.radios){
+
+        Object
+            .entries(data.radios)
+            .forEach(function([name,value]){
+
+                const radios =
+                    document.querySelectorAll(
+                        'input[type="radio"][name="' +
+                        CSS.escape(name) +
+                        '"]'
+                    );
+
+                radios.forEach(function(radio){
+
+                    radio.checked =
+                        radio.value === value;
+
+                });
+
+            });
+
+    }
+}
+
+
+/* =====================================================
+   SAVE LOCAL
+===================================================== */
+
+function saveLocal(){
+
+    const data =
+        getFormData();
+
+    localStorage.setItem(
+        LKPD_STORAGE_KEY,
+        JSON.stringify(data)
+    );
+
+    return data;
+}
+
+
+/* =====================================================
+   LOAD LOCAL
+===================================================== */
+
+function loadLocal(){
+
+    try{
+
+        const raw =
+            localStorage.getItem(
+                LKPD_STORAGE_KEY
+            );
+
+        if(!raw){
+            return;
+        }
+
+
+        const data =
+            JSON.parse(raw);
+
+
+        applyFormData(data);
+
+
+        document.getElementById(
+            "saveStatus"
+        ).textContent =
+            "Draft terakhir berhasil dipulihkan dari perangkat.";
+
+    }catch(error){
+
+        console.error(
+            "Gagal memulihkan draft:",
+            error
+        );
+
+    }
+}
+
+
+/* =====================================================
+   KIRIM KE GOOGLE SHEETS
+===================================================== */
+
+async function kirimKeSpreadsheet(payload){
+
+    try{
+
+        const response =
+            await fetch(
+                ELIT_SHEETS_API,
+                {
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                            "text/plain;charset=utf-8"
+                    },
+
+                    body:
+                        JSON.stringify(payload)
+                }
+            );
+
+
+        /*
+            Kalau backend mengembalikan JSON,
+            kita coba baca.
+        */
+
+        let result = null;
+
+        try{
+
+            result =
+                await response.json();
+
+        }catch(e){
+
+            result = null;
+
+        }
+
+
+        if(!response.ok){
+
+            throw new Error(
+                "HTTP " +
+                response.status
+            );
+
+        }
+
+
+        return {
+
+            ok:true,
+
+            result:result
+
+        };
+
+    }catch(error){
+
+        console.error(
+            "Gagal mengirim ke Google Sheets:",
+            error
+        );
+
+
+        /*
+            Fallback:
+            Apps Script kadang terkena masalah CORS.
+            Untuk request text/plain, server masih
+            bisa menerima POST walaupun respons sulit
+            dibaca browser.
+        */
+
+        return {
+
+            ok:false,
+
+            error:error
+
+        };
+
+    }
+
+}
+
+
+/* =====================================================
+   SAVE DRAFT
+===================================================== */
+
+async function saveDraft(){
+
+    const data =
+        saveLocal();
+
+
+    document.getElementById(
+        "saveStatus"
+    ).textContent =
+        "Draft tersimpan di perangkat. Mengirim salinan...";
+
+
+    const result =
+        await kirimKeSpreadsheet({
+
+            type:"lkpd_draft",
+
+            nama:
+                data.namaKelompok,
+
+            kelas:
+                data.kelas,
+
+            data:
+                data
+
+        });
+
+
+    if(result.ok){
+
+        document.getElementById(
+            "saveStatus"
+        ).textContent =
+            "Draft berhasil disimpan.";
+
+    }else{
+
+        document.getElementById(
+            "saveStatus"
+        ).textContent =
+            "Draft tersimpan di perangkat, tetapi pengiriman salinan gagal.";
+
+    }
+
+}
+
+
+/* =====================================================
+   SUBMIT LKPD
+===================================================== */
+
+async function submitLKPD(){
+
+    const data =
+        saveLocal();
+
+
+    if(!data.namaKelompok.trim()){
+
+        alert(
+            "Silakan isi Nama Kelompok terlebih dahulu."
+        );
+
+
+        document
+            .getElementById("namaKelompok")
+            .focus();
+
+
+        return;
+
+    }
+
+
+    const confirmed =
+        confirm(
+            "Kirim seluruh jawaban LKPD kelompok ke Spreadsheet?"
+        );
+
+
+    if(!confirmed){
+        return;
+    }
+
+
+    document.getElementById(
+        "saveStatus"
+    ).textContent =
+        "Mengirim seluruh LKPD...";
+
+
+    const result =
+        await kirimKeSpreadsheet({
+
+            type:"lkpd",
+
+            nama:
+                data.namaKelompok,
+
+            kelas:
+                data.kelas,
+
+            data:
+                data
+
+        });
+
+
+    if(result.ok){
+
+        lkpdSubmitted = true;
+
+
+        document.getElementById(
+            "reportBtn"
+        ).disabled = false;
+
+
+        document.getElementById(
+            "saveStatus"
+        ).textContent =
+            "LKPD berhasil dikirim. Laporan PDF siap diunduh.";
+
+
+        alert(
+            "LKPD berhasil dikirim.\n\n" +
+            "Kamu sekarang dapat mengunduh laporan PDF."
+        );
+
+    }else{
+
+        document.getElementById(
+            "saveStatus"
+        ).textContent =
+            "Pengiriman LKPD gagal. Draft tetap tersimpan.";
+
+
+        alert(
+            "Pengiriman LKPD gagal.\n\n" +
+            "Draft tetap tersimpan di perangkat."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   TEXT UTILITY
+===================================================== */
+
+function cleanText(value){
+
+    return String(value ?? "")
+
+        .replace(/\r/g,"")
+
+        .replace(/[“”]/g,'"')
+
+        .replace(/[‘’]/g,"'")
+
+        .replace(/[–—]/g,"-")
+
+        .replace(/[•·]/g,"-")
+
+        /*
+            PDF Helvetica hanya menggunakan
+            karakter ASCII.
+        */
+        .replace(
+            /[^\x09\x0A\x0D\x20-\x7E]/g,
+            ""
+        );
+
+}
+
+
+function human(value){
+
+    const text =
+        String(value ?? "").trim();
+
+    return text
+        ? text
+        : "-";
+
+}
+
+
+/* =====================================================
+   RADIO
+===================================================== */
+
+function radioValue(name){
+
+    const el =
+        document.querySelector(
+            'input[type="radio"][name="' +
+            CSS.escape(name) +
+            '"]:checked'
+        );
+
+
+    return el
+        ? el.value
+        : "-";
+
+}
+
+
+/* =====================================================
+   WRAP TEXT
+===================================================== */
+
+function addWrapped(
+    lines,
+    text,
+    width = 88
+){
+
+    const raw =
+        cleanText(text);
+
+
+    if(!raw){
+
+        lines.push("");
+
+        return;
+
+    }
+
+
+    const words =
+        raw.split(/\s+/);
+
+
+    let line = "";
+
+
+    for(const word of words){
+
+        if(
+            (line + " " + word)
+                .trim()
+                .length <= width
+        ){
+
+            line =
+                (line + " " + word)
+                    .trim();
+
+        }else{
+
+            if(line){
+
+                lines.push(line);
+
+            }
+
+            line = word;
+
+        }
+
+    }
+
+
+    if(line){
+
+        lines.push(line);
+
+    }
+
+}
+
+
+/* =====================================================
+   COLLECT REPORT
+===================================================== */
+
+function collectReportLines(){
+    const d = getFormData();
+    const f = d.fields;
+    const lines = [];
+
+    lines.push("LAPORAN HASIL LKPD");
+    lines.push("Merancang Solusi Energi Terbarukan untuk SMA Artemis");
+    lines.push("");
+    lines.push("IDENTITAS");
+    lines.push("Nama Kelompok: " + human(d.namaKelompok));
+    lines.push("Anggota: " + human(d.anggota).replace(/\n/g,"; "));
+    lines.push("Kelas: " + human(d.kelas));
+    lines.push("Tanggal: " + human(d.tanggal));
+    lines.push("");
+
+    lines.push("1. MENENTUKAN PILIHAN AWAL");
+    lines.push("Sumber energi pilihan awal: " + radioValue("sumberAwal"));
+    addWrapped(lines, "Alasan memilih: " + human(f.alasanAwal));
+    lines.push("");
+
+    lines.push("2. PENYELIDIKAN VIRTUAL LAB");
+    addWrapped(lines, "Variabel yang diubah: " + human(f.variabelDiubah));
+    addWrapped(lines, "Variabel yang diamati: " + human(f.variabelDiamati));
+    addWrapped(lines, "Variabel yang dikontrol: " + human(f.variabelDikontrol));
+    addWrapped(lines, "Interval pengamatan: " + human(f.intervalPengamatan));
+    lines.push("");
+
+    lines.push("DATA ENERGI MATAHARI");
+    for(let i=1;i<=4;i++){
+        addWrapped(lines,
+            "Percobaan " + i +
+            " | Intensitas: " + human(f["surya"+i+"I"]) +
+            " W/m2 | Luas panel: " + human(f["surya"+i+"A"]) +
+            " m2 | Daya: " + human(f["surya"+i+"P"]) +
+            " W | Energi output: " + human(f["surya"+i+"E"]) + " Wh"
+        );
+    }
+
+    lines.push("DATA ENERGI ANGIN");
+    for(let i=1;i<=4;i++){
+        addWrapped(lines,
+            "Percobaan " + i +
+            " | Kecepatan: " + human(f["angin"+i+"v"]) +
+            " m/s | Luas turbin: " + human(f["angin"+i+"A"]) +
+            " m2 | Daya: " + human(f["angin"+i+"P"]) +
+            " W | Energi output: " + human(f["angin"+i+"E"]) + " Wh"
+        );
+    }
+
+    lines.push("DATA ENERGI AIR");
+    for(let i=1;i<=4;i++){
+        addWrapped(lines,
+            "Percobaan " + i +
+            " | Debit: " + human(f["air"+i+"Q"]) +
+            " m3/s | Head: " + human(f["air"+i+"h"]) +
+            " m | Daya: " + human(f["air"+i+"P"]) +
+            " W | Energi output: " + human(f["air"+i+"E"]) + " Wh"
+        );
+    }
+
+    lines.push("");
+    addWrapped(lines, "Sumbu X grafik: " + human(f.grafikX));
+    addWrapped(lines, "Sumbu Y grafik: " + human(f.grafikY));
+    addWrapped(lines, "Analisis grafik 1: " + human(f.analisisGrafik1));
+    addWrapped(lines, "Analisis grafik 2: " + human(f.analisisGrafik2));
+    lines.push("");
+
+    lines.push("3. SOLUSI DILEMA SMA ARTEMIS");
+    addWrapped(lines, "Keputusan akhir: " + human(f.keputusanAkhir));
+    addWrapped(lines, "Data dan penjelasan: " + human(f.dataKeputusan));
+    addWrapped(lines, "Kelebihan dan keterbatasan: " + human(f.kelebihanKeterbatasan));
+    addWrapped(lines, "Proses perubahan energi: " + human(f.prosesKonversi));
+    lines.push("");
+
+    lines.push("RANCANGAN");
+    addWrapped(lines, "Sumber energi: " + human(f.rancanganSumber));
+    addWrapped(lines, "Teknologi: " + human(f.rancanganTeknologi));
+    addWrapped(lines, "Kebutuhan listrik yang dibantu: " + human(f.rancanganKebutuhan));
+    addWrapped(lines, "Lokasi pemasangan: " + human(f.rancanganLokasi));
+    addWrapped(lines, "Kondisi sumber energi: " + human(f.parameterKondisi));
+    addWrapped(lines, "Pukul: " + human(f.parameterWaktu));
+    addWrapped(lines, "Efisiensi: " + human(f.parameterEfisiensi));
+    addWrapped(lines, "Parameter lain: " + human(f.parameterLain));
+    addWrapped(lines, "Perhitungan daya masukan: " + human(f.dayaMasukanManual));
+    addWrapped(lines, "Perhitungan daya keluaran: " + human(f.dayaKeluaranManual));
+    addWrapped(lines, "Hasil daya keluaran: " + human(f.dayaKeluaranHasil) + " W pada " + human(f.dayaKeluaranWaktu) + " WIB");
+    lines.push("");
+
+    lines.push("PEMANFAATAN DAN DISTRIBUSI DAYA");
+    addWrapped(lines, "Lampu: " + human(f.lampuJumlah) + " unit, total " + human(f.lampuTotal) + " W");
+    addWrapped(lines, "Kipas: " + human(f.kipasJumlah) + " unit, total " + human(f.kipasTotal) + " W");
+    addWrapped(lines, "Komputer: " + human(f.komputerJumlah) + " unit, total " + human(f.komputerTotal) + " W");
+    addWrapped(lines, "Pompa: " + human(f.pompaJumlah) + " unit, total " + human(f.pompaTotal) + " W");
+    addWrapped(lines, "Total kebutuhan daya: " + human(f.totalKebutuhanDaya) + " W");
+
+    const times = ["08","09","10","11","12","13","14","15","16"];
+    times.forEach(function(t){
+        addWrapped(lines,
+            t + ".00 | Daya keluaran: " + human(f["w"+t+"out"]) +
+            " W | Kebutuhan: " + human(f["w"+t+"need"]) +
+            " W | " + human(f["w"+t+"cukup"]) +
+            " | " + human(f["w"+t+"ket"])
+        );
+    });
+
+    addWrapped(lines, "Energi: P = " + human(f.energiP) + " W; t = " + human(f.energiT) + " jam; E = " + human(f.energiHasil) + " Wh");
+    addWrapped(lines, "Energi yang dibutuhkan untuk " + human(f.energiDurasi) + " jam: " + human(f.energiTotal) + " Wh");
+    lines.push("");
+
+    lines.push("4. KESIMPULAN");
+    addWrapped(lines, human(f.kesimpulan));
+    lines.push("");
+
+    lines.push("5. PRODUK STUDIO INOVASI");
+    const labels = {
+        produkSumber:"Sumber energi",
+        produkBukti:"Bukti/data pendukung",
+        produkRancangan:"Desain rancangan",
+        produkDaya:"Daya yang dihasilkan",
+        produkKebutuhan:"Kebutuhan listrik",
+        produkAlasan:"Alasan pemilihan solusi",
+        produkKeterbatasan:"Keterbatasan"
+    };
+    Object.entries(labels).forEach(function([key,label]){
+        lines.push(label + ": " + (d.checks[key] ? "Sudah dicentang" : "Belum dicentang"));
+    });
+
+    lines.push("");
+    lines.push("Laporan dibuat dari jawaban terakhir yang tersimpan.");
+    lines.push("Waktu: " + new Date().toLocaleString("id-ID"));
+    return lines;
+}
+
+/* =====================================================
+   PDF ESCAPE
+===================================================== */
+
+function pdfEscape(text){
+
+    return cleanText(text)
+        .replace(/\\/g,"\\\\")
+        .replace(/\(/g,"\\(")
+        .replace(/\)/g,"\\)");
+
+}
+
+
+/* =====================================================
+   BUILD PDF
+===================================================== */
+
+function buildPdf(lines){
+
+    const pageW =
+        595.28;
+
+    const pageH =
+        841.89;
+
+    const margin =
+        42;
+
+    const fontSize =
+        9.5;
+
+    const leading =
+        13;
+
+
+    const maxLines =
+        Math.floor(
+            (
+                pageH -
+                (2 * margin) -
+                35
+            ) /
+            leading
+        );
+
+
+    const pages = [];
+
+
+    for(
+        let i=0;
+        i<lines.length;
+        i+=maxLines
+    ){
+
+        pages.push(
+            lines.slice(
+                i,
+                i + maxLines
+            )
+        );
+
+    }
+
+
+    const objects = [];
+
+
+    const addObj =
+        function(content){
+
+            objects.push(content);
+
+            return objects.length;
+
+        };
+
+
+    const catalogId =
+        addObj("");
+
+
+    const pagesId =
+        addObj("");
+
+
+    const fontId =
+        addObj(
+            "<< /Type /Font " +
+            "/Subtype /Type1 " +
+            "/BaseFont /Helvetica >>"
+        );
+
+
+    const pageIds = [];
+
+    const contentIds = [];
+
+
+    for(
+        const pLines of pages
+    ){
+
+        let stream =
+            "BT\n" +
+            "/F1 " +
+            fontSize +
+            " Tf\n" +
+            margin +
+            " " +
+            (
+                pageH -
+                margin -
+                20
+            ) +
+            " Td\n";
+
+
+        pLines.forEach(
+            function(line,index){
+
+                if(index > 0){
+
+                    stream +=
+                        "0 -" +
+                        leading +
+                        " Td\n";
+
+                }
+
+
+                stream +=
+                    "(" +
+                    pdfEscape(line) +
+                    ") Tj\n";
+
+            }
+        );
+
+
+        stream +=
+            "ET";
+
+
+        const contentId =
+            addObj(
+                "<< /Length " +
+                stream.length +
+                " >>\n" +
+                "stream\n" +
+                stream +
+                "\nendstream"
+            );
+
+
+        contentIds.push(
+            contentId
+        );
+
+
+        pageIds.push(
+            addObj("")
+        );
+
+    }
+
+
+    objects[catalogId - 1] =
+        "<< /Type /Catalog " +
+        "/Pages " +
+        pagesId +
+        " 0 R >>";
+
+
+    objects[pagesId - 1] =
+        "<< /Type /Pages " +
+        "/Kids [" +
+        pageIds
+            .map(function(id){
+                return id + " 0 R";
+            })
+            .join(" ") +
+        "] " +
+        "/Count " +
+        pageIds.length +
+        " >>";
+
+
+    pageIds.forEach(
+        function(pid,index){
+
+            objects[pid - 1] =
+                "<< /Type /Page " +
+                "/Parent " +
+                pagesId +
+                " 0 R " +
+                "/MediaBox [0 0 " +
+                pageW +
+                " " +
+                pageH +
+                "] " +
+                "/Resources << /Font << /F1 " +
+                fontId +
+                " 0 R >> >> " +
+                "/Contents " +
+                contentIds[index] +
+                " 0 R >>";
+
+        }
+    );
+
+
+    let pdf =
+        "%PDF-1.4\n";
+
+
+    const offsets = [0];
+
+
+    objects.forEach(
+        function(obj,index){
+
+            offsets.push(
+                pdf.length
+            );
+
+
+            pdf +=
+                (
+                    index + 1
+                ) +
+                " 0 obj\n" +
+                obj +
+                "\nendobj\n";
+
+        }
+    );
+
+
+    const xref =
+        pdf.length;
+
+
+    pdf +=
+        "xref\n" +
+        "0 " +
+        (objects.length + 1) +
+        "\n" +
+        "0000000000 65535 f \n";
+
+
+    for(
+        let i=1;
+        i<offsets.length;
+        i++
+    ){
+
+        pdf +=
+            String(
+                offsets[i]
+            )
+            .padStart(
+                10,
+                "0"
+            ) +
+            " 00000 n \n";
+
+    }
+
+
+    pdf +=
+        "trailer\n" +
+        "<< /Size " +
+        (objects.length + 1) +
+        " /Root " +
+        catalogId +
+        " 0 R >>\n" +
+        "startxref\n" +
+        xref +
+        "\n" +
+        "%%EOF";
+
+
+    return new Blob(
+        [pdf],
+        {
+            type:"application/pdf"
+        }
+    );
+
+}
+
+
+/* =====================================================
+   DOWNLOAD PDF
+===================================================== */
+
+function downloadReportPDF(){
+
+    if(!lkpdSubmitted){
+
+        alert(
+            "Silakan kirim LKPD terlebih dahulu."
+        );
+
+        return;
+
+    }
+
+
+    const blob =
+        buildPdf(
+            collectReportLines()
+        );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const data =
+        getFormData();
+
+
+    let name =
+        (
+            data.namaKelompok ||
+            "Kelompok"
+        )
+        .trim()
+        .replace(
+            /[^\w-]+/g,
+            "_"
+        );
+
+
+    const a =
+        document.createElement("a");
+
+
+    a.href =
+        url;
+
+
+    a.download =
+        "Laporan_LKPD_SMA-Artemis_" +
+        name +
+        ".pdf";
+
+
+    document.body.appendChild(a);
+
+    a.click();
+
+    a.remove();
+
+
+    setTimeout(
+        function(){
+
+            URL.revokeObjectURL(url);
+
+        },
+        1000
+    );
+
+}
+
+
+/* =====================================================
+   PDF UPLOAD
+===================================================== */
+
+function fileToBase64(file){
+
+    return new Promise(
+        function(resolve,reject){
+
+            const reader =
+                new FileReader();
+
+
+            reader.onload =
+                function(){
+
+                    try{
+
+                        const result =
+                            reader.result;
+
+
+                        const base64 =
+                            result.split(",")[1];
+
+
+                        resolve(base64);
+
+                    }catch(error){
+
+                        reject(error);
+
+                    }
+
+                };
+
+
+            reader.onerror =
+                function(){
+
+                    reject(
+                        reader.error
+                    );
+
+                };
+
+
+            reader.readAsDataURL(
+                file
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   FILE NAME
+===================================================== */
+
+function createSafeFileName(
+    namaKelompok
+){
+
+    const safeGroup =
+        String(
+            namaKelompok || "Kelompok"
+        )
+
+        .trim()
+
+        .replace(
+            /[\\/:*?"<>|]/g,
+            "_"
+        )
+
+        .replace(
+            /\s+/g,
+            "_"
+        );
+
+
+    return (
+        "LKPD_" +
+        safeGroup +
+        "_" +
+        Date.now() +
+        ".pdf"
+    );
+
+}
+
+
+/* =====================================================
+   UPLOAD PDF
+===================================================== */
+
+async function uploadLKPDPDF(){
+
+    const fileInput =
+        document.getElementById(
+            "lkpdPdfFile"
+        );
+
+
+    const uploadButton =
+        document.getElementById(
+            "uploadLKPDButton"
+        );
+
+
+    const progress =
+        document.getElementById(
+            "uploadProgress"
+        );
+
+
+    const progressBar =
+        document.getElementById(
+            "uploadProgressBar"
+        );
+
+
+    const uploadStatus =
+        document.getElementById(
+            "uploadStatus"
+        );
+
+
+    const file =
+        fileInput.files[0];
+
+
+    /* CEK FILE */
+
+    if(!file){
+
+        alert(
+            "Silakan pilih file PDF LKPD terlebih dahulu."
+        );
+
+        return;
+
+    }
+
+
+    /* CEK PDF */
+
+    const isPDF =
+        file.type === "application/pdf" ||
+        file.name
+            .toLowerCase()
+            .endsWith(".pdf");
+
+
+    if(!isPDF){
+
+        alert(
+            "File yang dikumpulkan harus berupa PDF."
+        );
+
+        return;
+
+    }
+
+
+    /* CEK NAMA */
+
+    const namaKelompok =
+        document
+            .getElementById(
+                "namaKelompok"
+            )
+            .value
+            .trim();
+
+
+    const kelas =
+        document
+            .getElementById(
+                "kelas"
+            )
+            .value
+            .trim();
+
+
+    if(!namaKelompok){
+
+        alert(
+            "Silakan isi Nama Kelompok terlebih dahulu."
+        );
+
+
+        document
+            .getElementById(
+                "namaKelompok"
+            )
+            .focus();
+
+
+        return;
+
+    }
+
+
+    /* CEK SUBMIT */
+
+    if(!lkpdSubmitted){
+
+        const lanjut =
+            confirm(
+                "LKPD belum dikirim ke Spreadsheet.\n\n" +
+                "Tetap upload PDF?"
+            );
+
+
+        if(!lanjut){
+
+            return;
+
+        }
+
+    }
+
+
+    /* MAX 10 MB */
+
+    const maxSize =
+        10 * 1024 * 1024;
+
+
+    if(file.size > maxSize){
+
+        alert(
+            "Ukuran PDF terlalu besar.\n\n" +
+            "Maksimal 10 MB."
+        );
+
+        return;
+
+    }
+
+
+    try{
+
+        uploadButton.disabled =
+            true;
+
+
+        fileInput.disabled =
+            true;
+
+
+        uploadButton.textContent =
+            "Mengupload...";
+
+
+        progress.style.display =
+            "block";
+
+
+        progressBar.style.width =
+            "10%";
+
+
+        uploadStatus.textContent =
+            "Membaca file PDF...";
+
+
+        /* BASE64 */
+
+        const base64 =
+            await fileToBase64(
+                file
+            );
+
+
+        progressBar.style.width =
+            "35%";
+
+
+        uploadStatus.textContent =
+            "Menyiapkan data PDF...";
+
+
+        const safeName =
+            createSafeFileName(
+                namaKelompok
+            );
+
+
+        /* DATA */
+
+        const payload = {
+
+            type:
+                "lkpd_pdf",
+
+            fileName:
+                safeName,
+
+            fileBase64:
+                base64,
+
+            namaKelompok:
+                namaKelompok,
+
+            kelas:
+                kelas
+
+        };
+
+
+        progressBar.style.width =
+            "50%";
+
+
+        uploadStatus.textContent =
+            "Mengirim PDF ke Google Drive...";
+
+
+        /*
+            Jangan gunakan application/json.
+            text/plain lebih aman untuk Apps Script.
+        */
+
+        const response =
+            await fetch(
+                ELIT_LKPD_UPLOAD_API,
+                {
+
+                    method:"POST",
+
+                    headers:{
+                        "Content-Type":
+                            "text/plain;charset=utf-8"
+                    },
+
+                    body:
+                        JSON.stringify(
+                            payload
+                        )
+
+                }
+            );
+
+
+        progressBar.style.width =
+            "80%";
+
+
+        /*
+            Baca respons backend.
+        */
+
+        let result = null;
+
+
+        try{
+
+            result =
+                await response.json();
+
+        }catch(error){
+
+            result = null;
+
+        }
+
+
+        if(!response.ok){
+
+            throw new Error(
+                "Server mengembalikan HTTP " +
+                response.status
+            );
+
+        }
+
+
+        /*
+            Kalau Apps Script mengembalikan
+            {success:false}, anggap gagal.
+        */
+
+        if(
+            result &&
+            result.success === false
+        ){
+
+            throw new Error(
+                result.message ||
+                "Google Apps Script menolak upload."
+            );
+
+        }
+
+
+        progressBar.style.width =
+            "100%";
+
+
+        uploadStatus.textContent =
+            "PDF berhasil dikirim ke Google Drive.";
+
+
+        uploadButton.textContent =
+            "✅ LKPD Berhasil Dikumpulkan";
+
+
+        uploadButton.style.background =
+            "#173d2a";
+
+
+        alert(
+            "LKPD PDF berhasil dikumpulkan!"
+        );
+
+
+    }catch(error){
+
+        console.error(
+            "Upload LKPD gagal:",
+            error
+        );
+
+
+        /*
+            Jika error karena CORS,
+            kita tampilkan pesan yang jelas.
+        */
+
+        progressBar.style.width =
+            "0%";
+
+
+        uploadStatus.textContent =
+            "Upload gagal. Periksa Google Apps Script.";
+
+
+        uploadButton.disabled =
+            false;
+
+
+        fileInput.disabled =
+            false;
+
+
+        uploadButton.textContent =
+            "Upload LKPD PDF";
+
+
+        alert(
+            "Upload LKPD gagal.\n\n" +
+            "Periksa konfigurasi Google Apps Script " +
+            "dan URL Web App."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   FILE INFO
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        const fileInput =
+            document.getElementById(
+                "lkpdPdfFile"
+            );
+
+
+        const fileInfo =
+            document.getElementById(
+                "uploadFileInfo"
+            );
+
+
+        if(fileInput){
+
+            fileInput.addEventListener(
+                "change",
+                function(){
+
+                    const file =
+                        this.files[0];
+
+
+                    if(!file){
+
+                        fileInfo.textContent =
+                            "Belum ada file dipilih.";
+
+                        return;
+
+                    }
+
+
+                    const sizeMB =
+                        (
+                            file.size /
+                            (
+                                1024 *
+                                1024
+                            )
+                        ).toFixed(2);
+
+
+                    fileInfo.textContent =
+                        "File dipilih: " +
+                        file.name +
+                        " (" +
+                        sizeMB +
+                        " MB)";
+
+                }
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   AUTO SAVE
+===================================================== */
+
+let autosaveTimer;
+
+
+document.addEventListener(
+    "input",
+    function(){
+
+        clearTimeout(
+            autosaveTimer
+        );
+
+
+        autosaveTimer =
+            setTimeout(
+                function(){
+
+                    saveLocal();
+
+                },
+                500
+            );
+
+    }
+);
+
+
+document.addEventListener(
+    "change",
+    function(){
+
+        saveLocal();
+
+    }
+);
+
+
+window.addEventListener(
+    "load",
+    function(){
+
+        loadLocal();
+
+    }
+);
+
+
+window.addEventListener(
+    "beforeunload",
+    function(){
+
+        saveLocal();
+
+    }
+);
+
+</script>
+
+
+</body>
+</html>
