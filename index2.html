@@ -2828,5 +2828,30 @@ function zoomGambar(url) {
 }
 </script>
 
+<style>
+#elitKeluar{position:fixed;left:14px;bottom:14px;z-index:9000;display:flex;align-items:center;gap:8px;
+  background:#fff;border:1px solid #fecaca;border-radius:999px;padding:6px 6px 6px 14px;box-shadow:0 8px 20px rgba(0,0,0,.15);
+  font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif;font-size:12px;color:#475569}
+#elitKeluar b{color:#0f172a;font-weight:800;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom}
+#elitKeluar button{border:0;background:#dc2626;color:#fff;font:inherit;font-weight:800;border-radius:999px;padding:7px 14px;cursor:pointer}
+#elitKeluar button:hover{background:#b91c1c}
+</style>
+<div id="elitKeluar" hidden>
+  <span>Masuk: <b id="elitKeluarNama"></b></span>
+  <button type="button" id="elitKeluarBtn">Keluar</button>
+</div>
+<script>
+(function(){
+  if(typeof ELIT==='undefined') return;
+  var s=ELIT.session(); if(!s) return;
+  var box=document.getElementById('elitKeluar');
+  document.getElementById('elitKeluarNama').textContent=s.nama+' ('+s.kelas+')';
+  box.hidden=false;
+  document.getElementById('elitKeluarBtn').onclick=function(){
+    if(confirm('Keluar dari E-lit lab?')){ ELIT.logout(); location.href='index.html'; }
+  };
+})();
+</script>
+    
 </body>
 </html>
