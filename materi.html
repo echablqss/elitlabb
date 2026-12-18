@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Materi Energi Terbarukan</title>
+
+  <!-- MathJax -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+
+  <style>
+
+    /* =====================================================
+       GLOBAL
+    ===================================================== */
+
+    :root {
+      --cream: #f7f5ed;
+      --paper: #fffdf8;
+      --white: #ffffff;
+
+      --forest: #234f3d;
+      --forest-dark: #183b2d;
+      --sage: #dce8d9;
+      --sage-light: #eef4eb;
+
+      --sun: #e6b94f;
+      --sun-light: #f8edc9;
+
+      --blue-soft: #e5eef1;
+      --blue: #47747b;
+
+      --brown: #806044;
+
+      --text: #27352e;
+      --text-soft: #66736c;
+      --line: #dfe4dc;
+
+      --shadow: 0 10px 30px rgba(35, 79, 61, 0.07);
+      --shadow-small: 0 4px 15px rgba(35, 79, 61, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family:
+        "Segoe UI",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+
+      background:
+        radial-gradient(
+          circle at 10% 5%,
+          rgba(230,185,79,0.10),
+          transparent 24%
+        ),
+        var(--cream);
+
+      color: var(--text);
+      line-height: 1.75;
+      padding: 0 18px 50px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: auto;
+    }
+
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
+
+    header {
+      padding: 65px 20px 45px;
+      text-align: center;
+      position: relative;
+    }
+
+    .mini-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+
+      padding: 7px 15px;
+      margin-bottom: 18px;
+
+      background: var(--sage-light);
+      color: var(--forest);
+
+      border: 1px solid #d5e2d1;
+      border-radius: 50px;
+
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .mini-label::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sun);
+    }
+
+    .title-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .title-icon {
+      width: 54px;
+      height: 54px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: var(--white);
+      border: 1px solid var(--line);
+
+      box-shadow: var(--shadow-small);
+
+      font-size: 1.7rem;
+
+      animation: gentleFloat 4s ease-in-out infinite;
+    }
+
+    .title-icon.right {
+      animation-delay: 1.5s;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+
+      font-size: clamp(2.1rem, 5vw, 3.3rem);
+
+      line-height: 1.15;
+
+      color: var(--forest-dark);
+
+      letter-spacing: -0.035em;
+    }
+
+    .subtitle {
+      max-width: 650px;
+      margin: 18px auto 0;
+
+      color: var(--text-soft);
+
+      font-size: 1rem;
+    }
+
+    .header-line {
+      width: 55px;
+      height: 3px;
+
+      margin: 28px auto 0;
+
+      background: var(--sun);
+      border-radius: 20px;
+    }
+
+    @keyframes gentleFloat {
+      0%,100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-7px);
+      }
+    }
+
+
+    /* =====================================================
+       INTRO
+    ===================================================== */
+
+    .intro-note {
+      display: grid;
+      grid-template-columns: 55px 1fr;
+      gap: 18px;
+
+      padding: 22px 24px;
+
+      margin-bottom: 30px;
+
+      background: var(--paper);
+
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--sun);
+
+      border-radius: 15px;
+
+      box-shadow: var(--shadow-small);
+    }
+
+    .intro-icon {
+      width: 45px;
+      height: 45px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 12px;
+
+      background: var(--sun-light);
+
+      font-size: 1.35rem;
+    }
+
+    .intro-note strong {
+      display: block;
+      margin-bottom: 3px;
+
+      color: var(--forest);
+      font-size: 0.9rem;
+    }
+
+    .intro-note p {
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+
+    /* =====================================================
+       ACCORDION
+    ===================================================== */
+
+    details {
+      background: var(--paper);
+
+      border: 1px solid var(--line);
+      border-radius: 17px;
+
+      margin-bottom: 22px;
+
+      overflow: hidden;
+
+      box-shadow: var(--shadow-small);
+
+      transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    details:hover {
+      box-shadow: var(--shadow);
+    }
+
+    details[open] {
+      border-color: #b9cdb9;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 20px;
+
+      padding: 23px 27px;
+
+      color: var(--forest-dark);
+
+      font-family: Georgia, "Times New Roman", serif;
+
+      font-size: 1.22rem;
+      font-weight: 700;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .chapter-title {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .chapter-number {
+      min-width: 39px;
+      height: 39px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 11px;
+
+      background: var(--sage-light);
+      color: var(--forest);
+
+      font-family: "Segoe UI", sans-serif;
+
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    summary::after {
+      content: "+";
+
+      width: 32px;
+      height: 32px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 50%;
+
+      background: var(--sage-light);
+      color: var(--forest);
+
+      font-family: Arial, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+
+      transition: 0.3s ease;
+    }
+
+    details[open] summary::after {
+      content: "−";
+      background: var(--forest);
+      color: white;
+    }
+
+    .materi-content {
+      padding: 4px 29px 32px;
+    }
+
+    .materi-content > h3 {
+      margin-top: 27px;
+      margin-bottom: 10px;
+
+      color: var(--forest);
+
+      font-family: Georgia, "Times New Roman", serif;
+
+      font-size: 1.25rem;
+    }
+
+    .materi-content > h3:first-child {
+      margin-top: 10px;
+    }
+
+    .materi-content p {
+      color: #4e5d55;
+      font-size: 0.94rem;
+    }
+
+
+    /* =====================================================
+       SECTION DIVIDER
+    ===================================================== */
+
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+
+      margin: 32px 0 18px;
+
+      color: var(--forest);
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+
+      background: var(--line);
+    }
+
+    .section-divider span {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+
+    /* =====================================================
+       SUB TITLE
+    ===================================================== */
+
+    .subheading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      margin: 25px 0 8px;
+
+      color: var(--forest);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+    }
+
+    .subheading::before {
+      content: "";
+
+      width: 8px;
+      height: 8px;
+
+      border-radius: 50%;
+
+      background: var(--sun);
+    }
+
+
+    /* =====================================================
+       FORMULA
+    ===================================================== */
+
+    .formula-box {
+      position: relative;
+
+      margin: 22px 0;
+
+      padding: 20px 22px;
+
+      background: var(--sage-light);
+
+      border: 1px solid #d9e5d5;
+      border-radius: 13px;
+
+      overflow: hidden;
+    }
+
+    .formula-box::before {
+      content: "";
+
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+
+      width: 4px;
+
+      background: var(--forest);
+    }
+
+    .formula-box h4 {
+      margin-bottom: 9px;
+
+      color: var(--forest);
+
+      font-size: 0.83rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .formula {
+      padding: 7px 0;
+
+      color: var(--forest-dark);
+
+      font-size: 1.15rem;
+      text-align: center;
+    }
+
+    .formula-box small {
+      display: block;
+
+      margin-top: 10px;
+
+      color: var(--text-soft);
+
+      line-height: 1.65;
+    }
+
+
+    /* =====================================================
+       IMAGE
+    ===================================================== */
+
+    .image-container {
+      margin: 26px 0;
+
+      background: #f1f3ed;
+
+      border: 1px solid var(--line);
+      border-radius: 14px;
+
+      padding: 10px;
+
+      text-align: center;
+    }
+
+    .image-container img {
+      width: 100%;
+      max-height: 330px;
+
+      object-fit: cover;
+
+      border-radius: 9px;
+
+      display: block;
+    }
+
+    .image-caption {
+      padding: 10px 8px 3px;
+
+      color: var(--text-soft);
+
+      font-size: 0.8rem;
+      font-style: italic;
+    }
+
+
+    /* =====================================================
+       ENERGY CONVERSION FLOW
+    ===================================================== */
+
+    .conversion-card {
+      margin: 25px 0;
+
+      padding: 24px;
+
+      background: #f8faf6;
+
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+
+    .conversion-card h4 {
+      margin-bottom: 18px;
+
+      color: var(--forest);
+
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1rem;
+    }
+
+    .energy-flow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      flex-wrap: wrap;
+
+      gap: 10px;
+    }
+
+    .energy-box {
+      min-width: 150px;
+
+      padding: 14px 18px;
+
+      border-radius: 11px;
+
+      text-align: center;
+
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .energy-box small {
+      display: block;
+
+      margin-top: 4px;
+
+      font-size: 0.72rem;
+      font-weight: 400;
+    }
+
+    .energy-sun {
+      background: var(--sun-light);
+      border: 1px solid #ecdca9;
+      color: #735a1f;
+    }
+
+    .energy-wind {
+      background: var(--blue-soft);
+      border: 1px solid #cfdee1;
+      color: #385e64;
+    }
+
+    .energy-water {
+      background: var(--sage-light);
+      border: 1px solid #d2e2cf;
+      color: var(--forest);
+    }
+
+    .energy-mechanical {
+      background: #f1f1ee;
+      border: 1px solid #deded8;
+      color: #555d58;
+    }
+
+    .energy-electric {
+      background: var(--forest);
+      color: white;
+      border: 1px solid var(--forest);
+    }
+
+    .arrow {
+      color: var(--forest);
+      font-size: 1.35rem;
+    }
+
+
+    /* =====================================================
+       FACTOR GRID
+    ===================================================== */
+
+    .factor-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(230px, 1fr));
+
+      gap: 15px;
+
+      margin: 20px 0 28px;
+    }
+
+    .factor-card {
+      padding: 18px;
+
+      background: #fff;
+
+      border: 1px solid var(--line);
+      border-radius: 13px;
+
+      transition: transform 0.25s ease;
+    }
+
+    .factor-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .factor-card h4 {
+      margin-bottom: 8px;
+
+      color: var(--forest);
+
+      font-size: 0.95rem;
+    }
+
+    .factor-card ul {
+      margin: 0;
+      padding-left: 17px;
+    }
+
+    .factor-card li {
+      margin-bottom: 6px;
+
+      color: var(--text-soft);
+
+      font-size: 0.83rem;
+    }
+
+
+    /* =====================================================
+       CHARACTERISTICS
+    ===================================================== */
+
+    .characteristics {
+      display: grid;
+
+      grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+      gap: 13px;
+
+      margin: 18px 0 28px;
+    }
+
+    .characteristic {
+      padding: 17px 18px;
+
+      background: white;
+
+      border: 1px solid var(--line);
+      border-radius: 12px;
+
+      position: relative;
+      overflow: hidden;
+    }
+
+    .characteristic::before {
+      content: "";
+
+      position: absolute;
+
+      left: 0;
+      top: 0;
+      bottom: 0;
+
+      width: 3px;
+
+      background: var(--sun);
+    }
+
+    .characteristic strong {
+      display: block;
+
+      margin-bottom: 4px;
+
+      color: var(--forest);
+
+      font-size: 0.88rem;
+    }
+
+    .characteristic span {
+      color: var(--text-soft);
+
+      font-size: 0.8rem;
+      line-height: 1.6;
+    }
+
+
+    /* =====================================================
+       RENEWABLE ENERGY CARDS
+    ===================================================== */
+
+    .renewable-list {
+      display: flex;
+      flex-direction: column;
+
+      gap: 22px;
+
+      margin-top: 22px;
+    }
+
+    .renewable-card {
+      display: grid;
+
+      grid-template-columns:
+        minmax(0, 1fr)
+        260px;
+
+      gap: 25px;
+
+      padding: 23px;
+
+      background: white;
+
+      border: 1px solid var(--line);
+      border-radius: 16px;
+
+      box-shadow: var(--shadow-small);
+
+      transition: 0.3s ease;
+    }
+
+    .renewable-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+
+    .renewable-number {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+
+      width: 34px;
+      height: 34px;
+
+      margin-right: 8px;
+
+      border-radius: 9px;
+
+      background: var(--forest);
+      color: white;
+
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .renewable-title {
+      display: inline;
+
+      color: var(--forest-dark);
+
+      font-family: Georgia, "Times New Roman", serif;
+
+      font-size: 1.12rem;
+    }
+
+    .renewable-description {
+      margin: 14px 0 15px;
+
+      font-size: 0.88rem !important;
+    }
+
+    .work-title {
+      display: block;
+
+      margin-bottom: 7px;
+
+      color: var(--forest);
+
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+
+    .work-list {
+      padding-left: 19px;
+      margin-bottom: 17px;
+    }
+
+    .work-list li {
+      margin-bottom: 5px;
+
+      color: var(--text-soft);
+
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .renewable-image {
+      align-self: start;
+
+      background: #f3f4ef;
+
+      border: 1px solid var(--line);
+
+      padding: 9px;
+
+      border-radius: 12px;
+
+      text-align: center;
+    }
+
+    .renewable-image img {
+      width: 100%;
+      height: 175px;
+
+      object-fit: cover;
+
+      border-radius: 8px;
+
+      display: block;
+    }
+
+    .renewable-image span {
+      display: block;
+
+      margin-top: 8px;
+
+      color: var(--text-soft);
+
+      font-size: 0.72rem;
+    }
+
+    .power-box {
+      margin-top: 18px;
+
+      padding: 16px;
+
+      background: #fcfaf1;
+
+      border: 1px solid #eee3bc;
+
+      border-radius: 11px;
+    }
+
+    .power-title {
+      display: block;
+
+      margin-bottom: 5px;
+
+      color: #806426;
+
+      font-size: 0.75rem;
+      font-weight: 800;
+
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .power-formula {
+      text-align: center;
+
+      color: var(--forest-dark);
+
+      font-size: 1rem;
+
+      padding: 5px 0;
+    }
+
+    .power-description {
+      margin-top: 7px !important;
+
+      padding-top: 8px;
+
+      border-top: 1px dashed #dfd5ae;
+
+      font-size: 0.74rem !important;
+      line-height: 1.6 !important;
+    }
+
+
+    /* =====================================================
+       FOOTER / BACK HOME
+    ===================================================== */
+
+    .bottom-area {
+      text-align: center;
+
+      padding: 40px 10px 15px;
+    }
+
+    .bottom-line {
+      width: 100%;
+      height: 1px;
+
+      margin-bottom: 28px;
+
+      background: var(--line);
+    }
+
+    .bottom-area p {
+      margin-bottom: 18px;
+
+      color: var(--text-soft);
+
+      font-size: 0.82rem;
+    }
+
+    .home-button {
+      display: inline-flex;
+
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+
+      padding: 13px 23px;
+
+      background: var(--forest);
+      color: white;
+
+      border-radius: 50px;
+
+      text-decoration: none;
+
+      font-size: 0.86rem;
+      font-weight: 700;
+
+      box-shadow: 0 7px 18px rgba(35,79,61,0.18);
+
+      transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .home-button:hover {
+      background: var(--forest-dark);
+
+      transform: translateY(-2px);
+
+      box-shadow: 0 10px 22px rgba(35,79,61,0.22);
+    }
+
+
+    /* =====================================================
+       RESPONSIVE
+    ===================================================== */
+
+    @media (max-width: 720px) {
+
+      body {
+        padding: 0 12px 35px;
+      }
+
+      header {
+        padding: 45px 10px 35px;
+      }
+
+      .title-wrapper {
+        gap: 10px;
+      }
+
+      .title-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.25rem;
+      }
+
+      summary {
+        padding: 19px;
+        font-size: 1.05rem;
+      }
+
+      .materi-content {
+        padding: 3px 19px 25px;
+      }
+
+      .intro-note {
+        grid-template-columns: 42px 1fr;
+        gap: 12px;
+        padding: 18px;
+      }
+
+      .intro-icon {
+        width: 39px;
+        height: 39px;
+      }
+
+      .renewable-card {
+        grid-template-columns: 1fr;
+      }
+
+      .renewable-image {
+        order: -1;
+      }
+
+      .renewable-image img {
+        height: 220px;
+      }
+
+      .energy-flow {
+        flex-direction: column;
+      }
+
+      .energy-box {
+        width: 100%;
+      }
+
+      .arrow {
+        transform: rotate(90deg);
+      }
+    }
+
+    @media (max-width: 450px) {
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        font-size: 0.88rem;
+      }
+
+      .title-icon {
+        display: none;
+      }
+
+      .materi-content > h3 {
+        font-size: 1.12rem;
+      }
+
+      .formula-box {
+        padding: 17px;
+      }
+
+      .renewable-card {
+        padding: 17px;
+      }
+
+      .renewable-image img {
+        height: 180px;
+      }
+    }
+
+  </style>
+</head>
+
+
+
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="mini-label">Materi Fisika</div>
+
+    <div class="title-wrapper">
+      <div class="title-icon">☀️</div>
+      <h1>Energi Terbarukan</h1>
+      <div class="title-icon right">🌿</div>
+    </div>
+
+    <p class="subtitle">
+      Memahami konsep energi, daya, efisiensi, konversi energi, serta
+      pemanfaatan berbagai sumber energi terbarukan dalam kehidupan sehari-hari.
+    </p>
+
+    <div class="header-line"></div>
+  </header>
+
+
+  <!-- 01 ENERGI BARU TERBARUKAN -->
+  <details>
+    <summary>
+      <div class="chapter-title">
+        <span class="chapter-number">01</span>
+        <span>Energi Baru Terbarukan</span>
+      </div>
+    </summary>
+
+    <div class="materi-content">
+
+      <h3>Energi Baru Terbarukan (EBT)</h3>
+
+      <p>
+        Energi Baru Terbarukan (EBT) merupakan energi alternatif terbaik untuk
+        mengantisipasi ketersediaan energi fosil yang semakin menipis. Energi
+        terbarukan merupakan energi yang berasal dari sumber energi terbarukan.
+        Sumber energi terbarukan ialah sumber energi yang dihasilkan dari sumber
+        daya energi yang berkelanjutan, jika dikelola dengan baik, antara lain
+        panas bumi, angin, bioenergy, sinar matahari, aliran dan terjunan air,
+        serta gerakan dan perbedaan suhu lapisan laut. Energi Baru Terbarukan
+        menjadi salah satu pilihan pasokan energi sebab rendah emisi dalam
+        memengaruhi kerusakan lingkungan, juga memastikan perlindungan energi
+        di masa yang akan datang. EBT berupaya untuk mengurangi pemakaian energi
+        fosil dan mewujudkan energi yang bersih atau ramah lingkungan.
+      </p>
+
+    </div>
+  </details>
+
+  <!-- 02 ENERGI DAN BENTUK ENERGI -->
+  <details>
+    <summary>
+      <div class="chapter-title">
+        <span class="chapter-number">02</span>
+        <span>Energi dan Bentuk Energi</span>
+      </div>
+    </summary>
+
+    <div class="materi-content">
+
+      <h3>Pengertian Energi</h3>
+
+      <p>
+        Energi adalah kemampuan untuk melakukan usaha atau menyebabkan terjadinya
+        perubahan pada suatu benda maupun sistem. Perubahan tersebut dapat berupa
+        benda yang bergerak, berubah bentuk, berubah suhu, menghasilkan cahaya,
+        atau menghasilkan bunyi. Dalam fisika, energi termasuk besaran yang
+        memiliki satuan Joule (J) menurut SI. Energi juga sering dinyatakan dalam
+        satuan lain, seperti kalori (cal) untuk energi panas dan kilowatt-hour
+        (kWh) untuk energi listrik yang digunakan dalam kehidupan sehari-hari.
+        Energi tidak dapat diciptakan maupun dimusnahkan, hanya bisa diubah dari
+        satu bentuk ke bentuk lainnya.
+      </p>
+
+      <p>Di alam, terdapat berbagai jenis bentuk energi. Berikut adalah bentuk-bentuk energi.</p>
+
+      <h4 class="subheading">1. Energi Kinetik</h4>
+
+      <p>
+        Energi kinetik adalah energi yang dimiliki oleh benda karena bergerak.
+        Semakin besar massa benda dan semakin tinggi kecepatannya, maka semakin
+        besar pula energi kinetiknya.
+      </p>
+
+      <div class="image-container">
+        <img src="kinetik.jpg" alt="Ilustrasi energi kinetik">
+        <div class="image-caption">Gambar 1. Ilustrasi Energi Kinetik</div>
+      </div>
+
+      <p>
+        Dalam sudut pandang energi terbarukan, energi kinetik ini dapat dimanfaatkan
+        dalam menghasilkan listrik dengan memanfaatkan energi kinetik yang dapat
+        memutar dinamo sehingga menghasilkan listrik. Pemanfaatan energi terbarukan
+        dengan memanfaatkan kinetik atau benda bergerak memiliki kelebihan berupa
+        daya yang tidak terbatas selagi sumber gerak terus bergerak. Energi kinetik
+        merupakan energi alternatif yang ramah lingkungan. Semakin cepat putaran
+        maka akan semakin besar pula daya yang didapatkan. Secara matematis,
+        dinyatakan dengan persamaan:
+      </p>
+
+      <div class="formula-box">
+        <h4>Persamaan Energi Kinetik</h4>
+        <div class="formula">$$E_K = \frac{1}{2}mv^2$$</div>
+        <small>
+          <strong>EK</strong> = energi kinetik (J)<br>
+          <strong>m</strong> = massa benda (kg)<br>
+          <strong>v</strong> = kecepatan benda (m/s)
+        </small>
+      </div>
+
+      <h4 class="subheading">2. Energi Potensial Gravitasi</h4>
+
+      <p>
+        Energi potensial gravitasi dimiliki oleh benda karena posisinya terhadap
+        permukaan bumi. Benda pada ketinggian tertentu di atas permukaan bumi
+        memiliki energi yang disimpan dalam bentuk energi potensial gravitasi.
+        Energi ini siap diubah atau ditransfer menjadi energi lain. Besar energi
+        potensial ditentukan oleh posisi ketinggian benda terhadap permukaan bumi,
+        massa benda, dan percepatan gravitasi bumi. Semakin tinggi letak suatu
+        benda di atas permukaan bumi, maka semakin besar energi potensial
+        gravitasinya.
+      </p>
+
+      <div class="image-container">
+        <img src="potensial.jpeg" alt="Energi potensial pada bendungan">
+        <div class="image-caption">Gambar 2. Energi Potensial pada Bendungan</div>
+      </div>
+
+      <p>
+        Contoh dari energi potensial gravitasi adalah air yang ditampung di
+        bendungan. Air tersebut memiliki energi potensial yang besar karena berada
+        di tempat yang lebih tinggi. Saat dialirkan ke bawah, energi potensial
+        berubah menjadi energi gerak untuk memutar turbin pada PLTA. Besaran pada
+        energi potensial adalah:
+      </p>
+
+      <div class="formula-box">
+        <h4>Persamaan Energi Potensial Gravitasi</h4>
+        <div class="formula">$$E_P = mgh$$</div>
+        <small>
+          <strong>EP</strong> = energi potensial gravitasi (J)<br>
+          <strong>m</strong> = massa benda (kg)<br>
+          <strong>g</strong> = percepatan gravitasi<br>
+          <strong>h</strong> = posisi benda pada ketinggian tertentu (m)
+        </small>
+      </div>
+
+      <h4 class="subheading">3. Energi Mekanik</h4>
+
+      <p>
+        Energi mekanik adalah total penjumlahan energi potensial dan energi
+        kinetik yang dimiliki oleh suatu sistem. Misalnya pada benda yang bergerak
+        jatuh bebas memiliki dua energi dalam satu benda sehingga energi mekanik
+        merupakan penjumlahan dari energi kinetik karena geraknya dan energi
+        potensial karena kedudukannya.
+      </p>
+
+      <p>
+        Energi mekanik banyak dimanfaatkan dalam sistem pembangkit listrik.
+        Contohnya pada turbin air dan turbin angin, putaran turbin merupakan
+        bentuk energi mekanik yang kemudian diubah menjadi energi listrik oleh
+        generator. Persamaannya adalah:
+      </p>
+
+      <div class="formula-box">
+        <h4>Persamaan Energi Mekanik</h4>
+        <div class="formula">$$E_M = E_K + E_P$$</div>
+        <small>
+          <strong>EM</strong> = energi mekanik (J)<br>
+          <strong>EK</strong> = energi kinetik (J)<br>
+          <strong>EP</strong> = energi potensial (J)
+        </small>
+      </div>
+
+      <h4 class="subheading">4. Energi Panas/Kalor</h4>
+
+      <p>
+        Jumlah energi potensial dan energi kinetik yang dipindahkan oleh partikel
+        dan atom penyusun zat disebut panas/tenaga nuklir. Energi ini akan
+        berpindah dari satu benda ke benda berikutnya karena perbedaan suhu.
+        Misalnya kamu memanaskan air dalam wajan menggunakan pemanas api,
+        sementara pemanasan dimulai, komponen intensitas panas api perlahan-lahan
+        meningkat suhunya mengingat fakta bahwa energi panas dari api dan air
+        meningkat sesuai dengan intensitas panas yang disalurkan api ke wajan dan air.
+      </p>
+
+      <div class="image-container">
+        <img src="kalor.jpeg" alt="Contoh energi panas">
+        <div class="image-caption">Gambar 3. Contoh Energi Panas</div>
+      </div>
+
+      <h4 class="subheading">5. Energi Listrik</h4>
+
+      <p>
+        Energi listrik merupakan hasil yang didapatkan dari transfer energi
+        pembangkit listrik dan juga dari dalam baterai. Energi listrik merupakan
+        bentuk energi yang paling umum digunakan di rumah dan industri karena
+        kemudahan transmisi dan transfer ke bentuk lain.
+      </p>
+
+      <p>
+        Besarnya energi listrik yang digunakan pada peralatan listrik sebanding
+        dengan hasil kali antara tegangan listrik (V), arus listrik (I), dan
+        waktu (t). Jika ditulis dalam persamaan matematis:
+      </p>
+
+      <div class="formula-box">
+        <h4>Persamaan Energi Listrik</h4>
+        <div class="formula">$$W = VIt$$</div>
+        <small>
+          Pada persamaan tersebut, berlaku Hukum Ohm.
+        </small>
+      </div>
+
+      <div class="formula-box">
+        <h4>Hubungan dengan Hukum Ohm</h4>
+        <div class="formula">$$W = I^2Rt$$</div>
+        <small>
+          <strong>W</strong> = energi listrik (J)<br>
+          <strong>V</strong> = beda potensial atau tegangan listrik (volt)<br>
+          <strong>I</strong> = kuat arus listrik (A)<br>
+          <strong>R</strong> = hambatan listrik (ohm)<br>
+          <strong>t</strong> = selang waktu (s)
+        </small>
+      </div>
+
+    </div>
+  </details>
+
+  <!-- 03 KONVERSI ENERGI -->
+  <details>
+    <summary>
+      <div class="chapter-title">
+        <span class="chapter-number">03</span>
+        <span>Konversi Energi</span>
+      </div>
+    </summary>
+
+    <div class="materi-content">
+
+      <h3>Konsep Konversi Energi</h3>
+
+      <p>
+        Energi memiliki sifat kekal, yaitu tidak dapat diciptakan maupun
+        dimusnahkan, tetapi hanya dapat diubah dari satu bentuk energi ke bentuk
+        energi lainnya. Proses perubahan bentuk energi tersebut disebut konversi
+        energi atau transformasi energi. Prinsip ini didasarkan pada Hukum
+        Kekekalan Energi, yang menyatakan bahwa jumlah energi sebelum dan sesudah
+        terjadi perubahan tetap sama, meskipun bentuk energinya berbeda.
+        Secara sederhana, hukum kekekalan energi dapat dituliskan sebagai berikut.
+      </p>
+
+      <div class="formula-box">
+        <h4>Hukum Kekekalan Energi</h4>
+        <div class="formula">$$\text{Energi awal} = \text{Energi akhir}$$</div>
+      </div>
+
+      <p>
+        Konversi energi terjadi hampir pada semua aktivitas sehari-hari, baik
+        secara alami maupun melalui bantuan teknologi. Misalnya, energi listrik
+        pada lampu diubah menjadi energi cahaya dan sebagian menjadi energi panas,
+        sedangkan pada kipas angin energi listrik diubah menjadi energi gerak.
+        Adapun contoh konversi energi yang disajikan dalam bentuk tabel berikut.
+      </p>
+
+      <div style="overflow-x:auto; margin:20px 0 28px;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.86rem; background:#fff; border:1px solid #dfe4dc; border-radius:10px; overflow:hidden;">
+          <caption style="padding:10px; color:#66736c; font-style:italic;">Tabel 1. Contoh Konversi Energi</caption>
+          <thead>
+            <tr>
+              <th style="padding:11px; border:1px solid #dfe4dc; background:#eef4eb; color:#234f3d;">Peralatan/Peristiwa</th>
+              <th style="padding:11px; border:1px solid #dfe4dc; background:#eef4eb; color:#234f3d;">Perubahan Energi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">Panel surya</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi cahaya → energi listrik</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">Turbin air (PLTA)</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi potensial dan kinetik air → energi mekanik → energi listrik</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">Kincir angin (PLTB)</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi kinetik angin → energi mekanik → energi listrik</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">Baterai</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi kimia → energi listrik</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">Lampu</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi listrik → energi cahaya + panas</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">Kipas angin</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi listrik → energi gerak + bunyi</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">Setrika listrik</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi listrik → energi panas</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Konversi energi juga menjadi prinsip utama dalam pembangkitan energi
+        listrik. Setiap jenis pembangkit memanfaatkan sumber energi yang berbeda,
+        tetapi seluruhnya bekerja dengan mengubah energi dari satu bentuk menjadi
+        energi listrik yang dapat dimanfaatkan oleh masyarakat.
+      </p>
+
+      <div style="overflow-x:auto; margin:20px 0 28px;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.86rem; background:#fff; border:1px solid #dfe4dc;">
+          <caption style="padding:10px; color:#66736c; font-style:italic;">Tabel 2. Contoh Konversi Energi pada Pembangkit Listrik</caption>
+          <thead>
+            <tr>
+              <th style="padding:11px; border:1px solid #dfe4dc; background:#eef4eb; color:#234f3d;">Jenis Pembangkit</th>
+              <th style="padding:11px; border:1px solid #dfe4dc; background:#eef4eb; color:#234f3d;">Perubahan Energi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">PLTS</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi cahaya matahari → energi listrik</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">PLTB</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi gerak angin → energi mekanik → energi listrik</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">PLTA</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi potensial air → energi kinetik → energi mekanik → energi listrik</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">PLTP</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi panas bumi → energi mekanik → energi listrik</td></tr>
+            <tr><td style="padding:10px; border:1px solid #dfe4dc;">PLT Biomassa</td><td style="padding:10px; border:1px solid #dfe4dc;">Energi kimia biomassa → energi panas → energi mekanik → energi listrik</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Dalam proses konversi energi, tidak semua energi masukan dapat diubah
+        menjadi energi yang berguna. Sebagian energi akan hilang ke lingkungan
+        dalam bentuk panas, bunyi, atau bentuk energi lainnya. Semakin besar energi
+        yang berhasil dimanfaatkan dibandingkan energi masukan, maka semakin tinggi
+        efisiensi suatu sistem.
+      </p>
+
+    </div>
+  </details>
+
+  <!-- 04 DAYA DAN EFISIENSI -->
+  <details>
+    <summary>
+      <div class="chapter-title">
+        <span class="chapter-number">04</span>
+        <span>Daya dan Efisiensi</span>
+      </div>
+    </summary>
+
+    <div class="materi-content">
+
+      <h3>Usaha</h3>
+
+      <p>
+        Usaha dapat dihasilkan oleh gaya yang konstan, dan juga gaya yang tidak
+        konstan. Usaha adalah energi yang dipindahkan atau disalurkan oleh suatu
+        gaya sehingga menyebabkan benda mengalami perpindahan. Berikut adalah
+        persamaan matematisnya:
+      </p>
+
+      <div class="formula-box">
+        <h4>Persamaan Usaha</h4>
+        <div class="formula">$$W = F \times s$$</div>
+        <small>
+          <strong>W</strong> = Usaha (J)<br>
+          <strong>F</strong> = Gaya (N)<br>
+          <strong>s</strong> = perpindahan (m)
+        </small>
+      </div>
+
+      <h3>Daya</h3>
+
+      <p>
+        Seberapa lama waktu yang digunakan untuk melakukan usaha dinyatakan dengan
+        besaran daya. Konsep daya digunakan untuk menunjukkan kemampuan suatu alat
+        dalam menghasilkan atau mengubah energi. Semakin besar daya suatu alat,
+        maka semakin besar energi yang dapat diubah tiap detiknya. Berikut adalah
+        persamaan matematisnya:
+      </p>
+
+      <div class="formula-box">
+        <h4>Persamaan Daya</h4>
+        <div class="formula">$$P = \frac{W}{t}$$</div>
+        <small>
+          <strong>P</strong> = daya (Watt)<br>
+          <strong>W</strong> = usaha (J)<br>
+          <strong>t</strong> = waktu (s)
+        </small>
+      </div>
+
+      <h3>Faktor Penentu Besarnya Daya pada Pembangkit</h3>
+
+
+      <div class="factor-grid">
+
+        <div class="factor-card">
+
+          <h4>PLTS — Tenaga Surya</h4>
+
+          <ul>
+            <li>
+              <strong>Intensitas cahaya:</strong>
+              makin terik sinar matahari, daya makin tinggi.
+            </li>
+
+            <li>
+              <strong>Luas panel:</strong>
+              ukuran total area penyerapan sinar matahari.
+            </li>
+
+            <li>
+              <strong>Efisiensi panel:</strong>
+              kemampuan material sel mengubah cahaya menjadi listrik.
+            </li>
+          </ul>
+
+        </div>
+
+
+        <div class="factor-card">
+
+          <h4>PLTB — Tenaga Angin</h4>
+
+          <ul>
+            <li>
+              <strong>Kecepatan angin:</strong>
+              berpengaruh sangat dominan terhadap daya.
+            </li>
+
+            <li>
+              <strong>Luas sapuan baling-baling:</strong>
+              area lingkaran putaran kincir.
+            </li>
+
+            <li>
+              <strong>Efisiensi sistem:</strong>
+              efektivitas aerodinamis turbin dan generator.
+            </li>
+          </ul>
+
+        </div>
+
+
+        <div class="factor-card">
+
+          <h4>PLTA — Tenaga Air</h4>
+
+          <ul>
+            <li>
+              <strong>Debit air (Q):</strong>
+              volume air yang mengalir per satuan waktu.
+            </li>
+
+            <li>
+              <strong>Tinggi jatuh air (h):</strong>
+              ketinggian air terjun atau bendungan.
+            </li>
+
+            <li>
+              <strong>Efisiensi turbin:</strong>
+              performa sudu turbin dan generator.
+            </li>
+          </ul>
+
+        </div>
+
+      </div>
+
+      <p>
+        Dalam kehidupan sehari-hari, energi tidak selalu dinyatakan dalam satuan
+        SI, Joule. Satuan energi, kaitannya dengan daya, biasa dinyatakan dalam
+        kilowatt.jam (kWh). Dalam kehidupan sehari-hari biasanya satuan kWh,
+        digunakan untuk menghitung energi listrik yang digunakan beserta biaya
+        yang harus dikeluarkan. Berikut ini contoh sederhana kegunaan
+        perhitungannya dalam kehidupan sehari-hari.
+      </p>
+
+      <h3>Hubungan Daya Masuk dan Daya Keluaran pada Pembangkit</h3>
+
+      <p>
+        Setiap pembangkit memanfaatkan energi yang tersedia dari sumber energi
+        untuk menghasilkan energi listrik. Daya yang tersedia dari sumber energi
+        disebut daya masuk (<strong>P<sub>in</sub></strong>), sedangkan daya listrik
+        yang dihasilkan setelah proses konversi disebut daya keluaran
+        (<strong>P<sub>out</sub></strong>). Besarnya daya keluaran dipengaruhi oleh
+        kondisi sumber energi dan efisiensi sistem.
+      </p>
+
+      <div class="formula-grid">
+
+        <div class="formula-box">
+          <h4>PLTS — Tenaga Surya</h4>
+
+          <div class="formula">
+            $$P_{in} = I \times A$$
+          </div>
+
+          <div class="formula">
+            $$P_{out} = P_{in} \times \eta$$
+          </div>
+
+          <small>
+            <strong>P<sub>in</sub></strong> = daya masuk (W)<br>
+            <strong>P<sub>out</sub></strong> = daya keluaran (W)<br>
+            <strong>I</strong> = intensitas radiasi matahari (W/m²)<br>
+            <strong>A</strong> = luas panel surya (m²)<br>
+            <strong>η</strong> = efisiensi sistem (%)
+          </small>
+        </div>
+
+
+        <div class="formula-box">
+          <h4>PLTB — Tenaga Angin</h4>
+
+          <div class="formula">
+            $$P_{in} = \frac{1}{2}\rho A v^3$$
+          </div>
+
+          <div class="formula">
+            $$P_{out} = P_{in} \times \eta$$
+          </div>
+
+          <small>
+            <strong>P<sub>in</sub></strong> = daya masuk (W)<br>
+            <strong>P<sub>out</sub></strong> = daya keluaran (W)<br>
+            <strong>ρ</strong> = massa jenis udara (kg/m³)<br>
+            <strong>A</strong> = luas sapuan turbin (m²)<br>
+            <strong>v</strong> = kecepatan angin (m/s)<br>
+            <strong>η</strong> = efisiensi sistem (%)
+          </small>
+        </div>
+
+
+        <div class="formula-box">
+          <h4>PLTA — Tenaga Air</h4>
+
+          <div class="formula">
+            $$P_{in} = \rho Q g h$$
+          </div>
+
+          <div class="formula">
+            $$P_{out} = P_{in} \times \eta$$
+          </div>
+
+          <small>
+            <strong>P<sub>in</sub></strong> = daya masuk (W)<br>
+            <strong>P<sub>out</sub></strong> = daya keluaran (W)<br>
+            <strong>ρ</strong> = massa jenis air (kg/m³)<br>
+            <strong>Q</strong> = debit air (m³/s)<br>
+            <strong>g</strong> = percepatan gravitasi (m/s²)<br>
+            <strong>h</strong> = tinggi jatuh air (m)<br>
+            <strong>η</strong> = efisiensi sistem (%)
+          </small>
+        </div>
+
+      </div>
+      
+      <h3>Energi Listrik Berdasarkan Daya dan Waktu</h3>
+
+      <p>
+        Energi listrik juga dapat dipengaruhi oleh besar daya dan lama penggunaan.
+        Persamaan matematisnya:
+      </p>
+
+      <div class="formula-box">
+        <h4>Persamaan Energi Listrik</h4>
+        <div class="formula">$$E = P \times t$$</div>
+        <small>
+          <strong>E</strong> = energi listrik (J), (Wh), (kWh)<br>
+          <strong>P</strong> = daya (W)<br>
+          <strong>t</strong> = waktu penggunaan (s), (hour)
+        </small>
+      </div>
+
+      <div class="formula-box">
+        <h4>Konversi Satuan Energi</h4>
+        <div class="formula">$$1\,\text{kWh}=1.000\,\text{W}\times60\,\text{menit}$$</div>
+        <div class="formula">$$1\,\text{kWh}=1.000\,\text{W}\times3.600\,\text{s}$$</div>
+        <div class="formula">$$1\,\text{kWh}=3,6\times10^6\,\text{W.s}$$</div>
+        <div class="formula">$$1\,\text{kWh}=3,6\times10^6\,\text{J}$$</div>
+      </div>
+
+      <h3>
+        Contoh Perhitungan Energi Sederhana
+      </h3>
+
+      <p>
+        Sebuah lampu memiliki daya 20 W dan digunakan selama
+        5 jam. Energi listrik yang digunakan dapat dihitung
+        menggunakan hubungan antara daya dan waktu.
+      </p>
+
+      <div class="example-box">
+
+        <span class="example-label">
+          Contoh
+        </span>
+
+        <div class="calculation">
+
+          $$E = P \cdot t$$
+
+          <br>
+
+          $$E = 20 \times 5$$
+
+          <br>
+
+          $$E = 100 \text{ Wh}$$
+
+        </div>
+
+        <p style="margin-top:12px;">
+          Jadi, lampu tersebut menggunakan energi sebesar
+          <strong>100 Wh</strong> atau <strong>0,1 kWh</strong>
+          selama 5 jam.
+        </p>
+
+      </div>
+
+      <h3>Efisiensi</h3>
+
+      <p>
+        Seberapa efektif energi yang dapat dimanfaatkan dinyatakan dalam persentase
+        perbandingan antara energi yang dihasilkan (dapat dimanfaatkan) dengan
+        energi yang diterima atau biasa disebut dengan istilah efisiensi. Secara
+        sederhana, efisiensi dinyatakan dalam persamaan berikut ini.
+      </p>
+
+      <div class="formula-box">
+        <h4>Persamaan Efisiensi Energi</h4>
+        <div class="formula">$$\eta = \frac{E_{\text{dihasilkan}}}{E_{\text{diterima}}}\times100\%$$</div>
+        <small>
+          <strong>η</strong> = efisiensi energi (%)<br>
+          <strong>E<sub>dihasilkan</sub></strong> = energi yang dihasilkan (J)<br>
+          <strong>E<sub>diterima</sub></strong> = energi yang diterima (J)
+        </small>
+      </div>
+
+    </div>
+  </details>
+
+  <!-- 05 SUMBER-SUMBER ENERGI -->
+  <details>
+    <summary>
+      <div class="chapter-title">
+        <span class="chapter-number">05</span>
+        <span>Sumber-Sumber Energi</span>
+      </div>
+    </summary>
+
+    <div class="materi-content">
+
+      <h3>Berdasarkan Asalnya</h3>
+
+      <h4 class="subheading">1. Energi Primer</h4>
+      <p>
+        Energi primer adalah energi yang asalnya dari energi di alam tanpa
+        mengalami perubahan energi. Adapun diantaranya berupa matahari, air,
+        angin, batubara, minyak bumi dan nuklir.
+      </p>
+
+      <h4 class="subheading">2. Energi Sekunder</h4>
+      <p>
+        Energi sekunder merupakan energi yang asalnya dari energi primer yang
+        telah mengalami perubahan energi atau proses tertentu. Beberapa
+        contohnya adalah energi listrik dan gas.
+      </p>
+
+      <h3>Berdasarkan Ketersediaannya</h3>
+
+      <h4 class="subheading">1. Energi Tak Terbarukan</h4>
+      <p>
+        Energi tak terbarukan merupakan energi yang dihasilkan oleh sumber energi
+        yang bersifat terbatas aksesibilitasnya, tidak ada siklus pemulihan di alam,
+        apabila habis maka tidak dapat dibangun kembali. Contoh dari energi tak
+        terbarukan adalah energi fosil seperti minyak bumi, batu bara, dan gas bumi.
+      </p>
+
+      <h4 class="subheading">2. Energi Terbarukan</h4>
+      <p>
+        Energi tebarukan merupakan sumber energi yang siklus pengembangannya terjadi
+        secara alami di alam dan aksesibilitasnya dapat diisi ulang secara terus-
+        menerus dan tidak pernah habis. Sumber energi terbarukan terdiri dari 6
+        jenis yaitu matahari, air, angin, panas bumi, energi biomassa, energi
+        gelombang dll (Silitonga &amp; Ibrahim, 2020).
+      </p>
+
+      <div class="renewable-list">
+
+        <div class="renewable-card">
+          <div>
+            <span class="renewable-number">01</span>
+            <span class="renewable-title">Energi Matahari</span>
+
+            <p class="renewable-description">
+              Matahari adalah bintang dan juga sumber energi utama bagi kehidupan
+              di planet ini. Sumber energi bertenaga matahari berasal dari reaksi
+              fusi yang terjadi karena tegangan dan suhu tinggi yang mengubah inti
+              hidrogen menjadi helium dan menghasilkan energi yang sangat besar,
+              sehingga suhu pusat matahari sampai juta kelvin. Transformasi energi
+              sinar matahari menjadi energi lain dibagi menjadi 3 siklus terpisah,
+              yaitu proses heliokimia, heliotermal, dan helioelektrik. Siklus
+              heliokimia terjadi pada fotosintesis dan merupakan sumber dari semua
+              energi fosil. Siklus heliotermal adalah asimilasi energi bertenaga
+              matahari dan selanjutnya berubah menjadi tenaga termal. Sementara itu,
+              siklus helioelektrik adalah memproduksi listrik.
+            </p>
+
+            <p>
+              Contoh dari proses helioelectrical adalah teknologi fotovoltaik (PV)
+              yaitu inovasi pembangkit listrik yang mengubah cahaya (foto) menjadi
+              daya (volt), peristiwa ini disebut efek fotolistrik (photovoltaic affect).
+              Adapun cara kerja dari Pembangkit Listrik Tenaga Surya (PLTS) yaitu:
+            </p>
+
+            <div class="work-title">Cara Kerja PLTS</div>
+            <ul class="work-list">
+              <li>Energi berbasis sinar matahari diubah menjadi energi listrik dan menghasilkan aliran listrik DC oleh PLTS.</li>
+              <li>Aliran DC menjadi daya AC diubah oleh inverter.</li>
+              <li>Arus AC masuk ke jaringan listrik melalui AC breaker panel di dalam bangunan.</li>
+              <li>Energi listrik siap digunakan.</li>
+            </ul>
+          </div>
+
+          <div class="renewable-image">
+            <img src="kerjaPLTS.png" alt="Cara kerja PLTS">
+            <span>Gambar 4. Cara Kerja PLTS</span>
+          </div>
+        </div>
+
+        <div class="renewable-card">
+          <div>
+            <span class="renewable-number">02</span>
+            <span class="renewable-title">Energi Angin</span>
+
+            <p class="renewable-description">
+              Pemanfaatan energi fosil dalam penyediaan energi listrik sangatlah
+              besar dan akan berdampak buruk terhadap lingkungan salah satunya
+              adalah global warming (pemanasan global). Potensi angin yang cukup
+              menyebabkan beberapa negara salah satunya Indonesia untuk membuat
+              energi alternatif yaitu pembangkit listrik tenaga bayu (PLTB).
+            </p>
+
+            <p>
+              Pembangkit Listrik Tenaga Angin (PLTB) merupakan pembangkit listrik
+              yang mengubah energi angin menjadi energi listrik. Energi angin
+              memutar turbin angin (kincir angin) yang membuat rotor generator
+              berputar yang selanjutnya menyalurkan energi listrik. Frekuensi energi
+              yang dihasilkan, dipengaruhi oleh beberapa faktor seperti rotor
+              (kincir), kecepatan angin dan jenis generator. Adapun cara kerja
+              dari Pembangkit Listrik Tenaga Bayu (PLTB) yaitu:
+            </p>
+
+            <div class="work-title">Cara Kerja PLTB</div>
+            <ul class="work-list">
+              <li>Angin menggerakkan sudu-sudu kincir angin yang mengkonversi energi angin menjadi energi gerak (mekanik).</li>
+              <li>Kincir angin menggerakkan poros dan selanjutnya gerakan poros ditransmisikan ke gearbox supaya besar putarannya.</li>
+              <li>Putaran gearbox ditransmisikan ke generator.</li>
+              <li>Generator mengubah putaran menjadi listrik, ada listriknya langsung digunakan dan ada juga sebagian disimpan pada baterai untuk digunakan dilain waktu.</li>
+            </ul>
+          </div>
+
+          <div class="renewable-image">
+            <img src="kerjaPLTB.jpg" alt="Cara kerja PLTB">
+            <span>Gambar 5. Cara Kerja PLTB</span>
+          </div>
+        </div>
+
+        <div class="renewable-card">
+          <div>
+            <span class="renewable-number">03</span>
+            <span class="renewable-title">Energi Air</span>
+
+            <p class="renewable-description">
+              Energi air atau Pembangkit Listrik Tenaga Air (PLTA) adalah pembangkit
+              listrik yang memanfaatkan tenaga air sebagai penggerak utamanya,
+              misalnya sistem pengairan, sungai atau air terjun dengan menggunakan
+              ketinggian air terjun dan debit yang dikeluarkan.
+            </p>
+
+            <p>
+              Pada dasarnya pembangkit listrik tenaga air menggunakan kemampuan
+              energi jatuhnya air yang menggerakkan turbin menjadi energi listrik.
+              Perbedaan pembangkit listrik tenaga air (PLTA) dan pembangkit listrik
+              tenaga mikrohidro (PLTMH) terletak pada seberapa besar pembangkit
+              listriknya. PLTA dengan ukuran dibawah 200 KW disebut PLTMH. Penggunaan
+              PLTMH karena kuantitasnya kecil maka ini lebih cocok digunakan di
+              pedesaan atau tempat terpencil. Adapun cara kerja dari Pembangkit
+              Listrik Tenaga Air (PLTA) diantaranya:
+            </p>
+
+            <div class="work-title">Cara Kerja PLTA</div>
+            <ul class="work-list">
+              <li>Energi potensial dari aliran air dimanfaatkan untuk menggerakkan turbin.</li>
+              <li>Turbin berputar dan menghasilkan energi mekanik.</li>
+              <li>Energi mekanik dari putaran turbin diputar untuk memutar generator.</li>
+              <li>Dari generator tersebut dihasilkan energi listrik.</li>
+            </ul>
+          </div>
+
+          <div class="renewable-image">
+            <img src="kerjaPLTA.jpg" alt="Cara kerja PLTA">
+            <span>Gambar 6. Cara Kerja PLTA</span>
+          </div>
+        </div>
+
+        <div class="renewable-card">
+          <div>
+            <span class="renewable-number">04</span>
+            <span class="renewable-title">Energi Panas Bumi</span>
+
+            <p class="renewable-description">
+              Panas bumi merupakan salah satu jenis energi panas yang diciptakan
+              dan disimpan di dalam bumi. Energi panas bumi berasal dari energi
+              yang timbul akibat pembentukan planet (20%) dan pembusukan radioaktif
+              mineral (80%). Energi panas bumi dihasilkan dari bebatuan panas yang
+              terbentuk beberapa kilometer di bawah permukaan bumi yang menghangatkan
+              air di sekitarnya sehingga menciptakan sumber uap panas. Adapun cara
+              kerja dari pembangkit listrik tenaga panas bumi (PLTP) yaitu:
+            </p>
+
+            <div class="work-title">Cara Kerja PLTP</div>
+            <ul class="work-list">
+              <li>Mengebor sumur produksi di kedalaman 1.500–2.500 m sesuai dengan anjuran ESDM.</li>
+              <li>Fluida thermal yang ada di dalam sumur produksi dialirkan untuk menggerakkan turbin.</li>
+              <li>Generator bergerak menghasilkan listrik.</li>
+              <li>Fluida thermal dialirkan kembali ke dalam bumi untuk menjaga keseimbangan fluida dan panas sehingga panas bumi terus berkelanjutan.</li>
+            </ul>
+          </div>
+
+          <div class="renewable-image">
+            <img src="kerjaPLTP.jpg" alt="Cara kerja PLTP">
+            <span>Gambar 7. Cara Kerja PLTP</span>
+          </div>
+        </div>
+
+        <div class="renewable-card">
+          <div>
+            <span class="renewable-number">05</span>
+            <span class="renewable-title">Energi Biomassa</span>
+
+            <p class="renewable-description">
+              Biomassa adalah bahan yang dapat diperoleh dari tumbuhan baik secara
+              langsung maupun tidak langsung (produk diperoleh melalui limbah
+              peternakan dan industri makanan) selanjutnya digunakan sebagai energi
+              atau bahan dalam yang banyak. Contohnya tanaman tebu merupakan energi
+              alternatif karena menghasilkan ampas tebu dan daun tebu kering. Bentuk
+              biomassa tebu mengkonversi energi matahari menjadi energi kimia.
+            </p>
+
+            <p>
+              Jenis pembangkit energi listrik yang dimanfaatkan untuk energi biomassa
+              adalah pembangkit listrik tenaga biomassa (PLTBm). Adapun cara kerja
+              pembangkit listrik tenaga biomassa (PLTBm):
+            </p>
+
+            <div class="work-title">Cara Kerja PLTBm</div>
+            <ul class="work-list">
+              <li>Membakar bahan alami biomassa dalam ruang pembakaran untuk mencairkan cairan fluida dalam boiler dari sungai.</li>
+              <li>Memanaskan fluida cair di boiler.</li>
+              <li>Fluida yang telah dicairkan berubah jadi uap panas sehingga mampu menggerakkan turbin uap dan generator.</li>
+              <li>Generator menghasilkan energi listrik.</li>
+            </ul>
+          </div>
+
+          <div class="renewable-image">
+            <img src="kerjaPLTBM.png" alt="Cara kerja PLTBm">
+            <span>Gambar 8. Cara Kerja PLTBm</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </details>
+
+  <div class="bottom-area">
+    <div class="bottom-line"></div>
+    <p>Materi Energi Terbarukan • E-Lit Lab</p>
+    <a class="home-button" href="index2.html">← Kembali ke Beranda</a>
+  </div>
+
+</div>
+
+<script>
+  window.addEventListener('load', function () {
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise();
+    }
+  });
+</script>
+
+</body>
