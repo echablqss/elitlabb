@@ -10,7 +10,7 @@
    (mode lokal, cukup untuk uji coba).
    ===================================================================== */
 (function (w) {
-  var ELIT_DB_API = ""; // <-- TEMPEL URL APPS SCRIPT DI SINI, contoh: "https://script.google.com/macros/s/XXXX/exec"
+  var ELIT_DB_API = "https://script.google.com/macros/s/AKfycbyTyFE40cac6FPDdLHhl9OWDiAdiNNOXjj06fXNaBHjU6ximxNvAzGJJy3jFWeoh-lpng/exec"; // <-- TEMPEL URL APPS SCRIPT DI SINI, contoh: "https://script.google.com/macros/s/XXXX/exec"
 
   // Kode guru TIDAK disimpan di sini, hanya sidik jarinya (hash).
   var TEACHER_HASH = 2046780819456828;
