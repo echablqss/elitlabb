@@ -126,7 +126,7 @@
   var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
   var D={login:[],kelompok:[],poster:[]}, tab='ringkasan', lastRemote=false;
 
-  $('keluar').onclick=function(){ELIT.logout();location.href='login.html'};
+  $('keluar').onclick=function(){ELIT.logout();location.href='index.html'};
   document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){setTab(b.dataset.t)}});
   function setTab(t){
     tab=t;
