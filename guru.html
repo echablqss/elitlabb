@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman Guru | E-lit lab</title>
+<script src="elit-db.js"></script>
+<script>try{ELIT.guardGuru()}catch(e){}</script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif;background:#f1f5f9;color:#0f172a}
+  .bar{background:#dc2626;border-bottom:1px solid #b91c1c;box-shadow:0 6px 18px rgba(0,0,0,.18);position:sticky;top:0;z-index:20}
+  .bar-in{max-width:1180px;margin:0 auto;padding:0 18px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .pill{background:#fff;border-radius:999px;padding:6px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+  .pill img{height:28px;width:auto}
+  .brand{font-weight:900;font-size:18px}
+  .brand b{color:#dc2626}
+  .who{color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px}
+  .who button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-weight:700;cursor:pointer}
+  .who button:hover{background:rgba(255,255,255,.3)}
+  main{max-width:1180px;margin:0 auto;padding:26px 18px 60px}
+  h1{margin:0 0 4px;font-size:26px;font-weight:900;letter-spacing:-.02em}
+  .lead{margin:0 0 18px;color:#64748b;font-size:14px}
+  .status{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;border-radius:999px;padding:6px 12px;margin-bottom:16px}
+  .status.ok{background:#dcfce7;color:#166534}.status.loc{background:#fef3c7;color:#92400e}.status.bad{background:#fee2e2;color:#991b1b}
+  .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+  .tab{border:1px solid #e2e8f0;background:#fff;border-radius:12px;padding:10px 16px;font:inherit;font-weight:800;font-size:14px;color:#475569;cursor:pointer;transition:.15s}
+  .tab:hover{border-color:#fca5a5}
+  .tab[aria-selected=true]{background:#dc2626;color:#fff;border-color:#dc2626;box-shadow:0 8px 18px rgba(220,38,38,.25)}
+  .grow{flex:1}
+  .ghost{border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:9px 14px;font:inherit;font-weight:700;font-size:13px;color:#334155;cursor:pointer}
+  .ghost:hover{border-color:#dc2626;color:#dc2626}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:20px}
+  .stat{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .stat b{display:block;font-size:34px;font-weight:900;color:#dc2626;line-height:1}
+  .stat span{font-size:12px;color:#64748b;font-weight:700}
+  .panel{background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .panel h2{margin:0 0 12px;font-size:18px;font-weight:900}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+  select{padding:9px 12px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;font-size:14px;background:#fff}
+  .kelas{margin-bottom:22px}
+  .kelas h3{margin:0 0 10px;font-size:15px;font-weight:900;display:flex;align-items:center;gap:8px}
+  .tag{background:#fee2e2;color:#b91c1c;border-radius:999px;font-size:11px;font-weight:800;padding:3px 10px}
+  .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+  .g{border:1px solid #e2e8f0;border-radius:14px;padding:12px;background:#f8fafc}
+  .g h4{margin:0 0 8px;font-size:13px;font-weight:900;color:#b91c1c}
+  .chip{display:inline-block;background:#fff;border:1px solid #e2e8f0;border-radius:999px;padding:3px 10px;font-size:12px;margin:0 4px 4px 0}
+  .none{font-size:13px;color:#64748b;margin-top:8px}
+  .posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+  .pc{background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 6px rgba(0,0,0,.05);transition:.2s}
+  .pc:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.1)}
+  .pc .im{aspect-ratio:4/3;background:#e2e8f0;cursor:zoom-in;position:relative;overflow:hidden}
+  .pc .im img{width:100%;height:100%;object-fit:cover;display:block}
+  .pc .im .new{position:absolute;top:10px;left:10px;background:#dc2626;color:#fff;font-size:10px;font-weight:900;letter-spacing:.06em;padding:4px 9px;border-radius:999px}
+  .pc .bd{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .pc h4{margin:0;font-size:15px;font-weight:900;line-height:1.3}
+  .meta{font-size:12px;color:#64748b}
+  .desc{font-size:13px;color:#334155;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .pc a{font-size:12px;font-weight:800;color:#dc2626;text-decoration:none;margin-top:auto}
+  .empty{text-align:center;color:#64748b;padding:40px 10px;font-size:14px}
+  #lb{position:fixed;inset:0;background:rgba(2,6,23,.88);z-index:50;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+  #lb.on{display:flex}
+  #lb img{max-width:100%;max-height:90vh;border-radius:12px;background:#fff}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="pill">
+    <img src="logounesa.png" alt="" onerror="this.remove()"><img src="kemendikbud.png" alt="" onerror="this.remove()"><img src="kurmer.png" alt="" onerror="this.remove()">
+    <span class="brand">E-lit <b>lab</b></span>
+  </div>
+  <div class="who"><span>Halaman Guru</span><button id="keluar" type="button">Keluar</button></div>
+</div></header>
+
+<main>
+  <h1>Halaman Guru</h1>
+  <p class="lead">Pantau siswa yang sudah masuk, pembagian kelompok, dan poster yang dikumpulkan.</p>
+  <div id="status" class="status loc"><i class="dot"></i><span>Memuat…</span></div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-t="ringkasan" aria-selected="true">Ringkasan</button>
+    <button class="tab" role="tab" data-t="kelompok" aria-selected="false">Kelompok</button>
+    <button class="tab" role="tab" data-t="poster" aria-selected="false">Poster</button>
+    <span class="grow"></span>
+    <button class="ghost" id="muat" type="button">↻ Muat ulang</button>
+    <button class="ghost" id="csv" type="button">⬇ Unduh CSV</button>
+  </div>
+
+  <section id="t-ringkasan">
+    <div class="stats">
+      <div class="stat"><b id="sSiswa">0</b><span>Siswa sudah masuk</span></div>
+      <div class="stat"><b id="sKelas">0</b><span>Kelas</span></div>
+      <div class="stat"><b id="sKel">0</b><span>Kelompok terbentuk</span></div>
+      <div class="stat"><b id="sPoster">0</b><span>Poster terkirim</span></div>
+    </div>
+    <div class="panel"><h2>Poster terbaru</h2><div id="recent" class="posters"></div></div>
+  </section>
+
+  <section id="t-kelompok" hidden>
+    <div class="panel">
+      <h2>Pembagian kelompok</h2>
+      <div class="filters"><label for="fkKelas" class="meta">Kelas</label><select id="fkKelas"></select></div>
+      <div id="kelBox"></div>
+    </div>
+  </section>
+
+  <section id="t-poster" hidden>
+    <div class="panel">
+      <h2>Poster siswa</h2>
+      <div class="filters">
+        <label for="fpKelas" class="meta">Kelas</label><select id="fpKelas"></select>
+        <label for="fpKel" class="meta">Kelompok</label><select id="fpKel"></select>
+      </div>
+      <div id="pBox" class="posters"></div>
+    </div>
+  </section>
+</main>
+
+<div id="lb" role="dialog" aria-label="Poster"><img id="lbImg" alt="Poster"></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var D={login:[],kelompok:[],poster:[]}, tab='ringkasan', lastRemote=false;
+
+  $('keluar').onclick=function(){ELIT.logout();location.href='login.html'};
+  document.querySelectorAll('.tab').forEach(function(b){b.onclick=function(){setTab(b.dataset.t)}});
+  function setTab(t){
+    tab=t;
+    document.querySelectorAll('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t)});
+    ['ringkasan','kelompok','poster'].forEach(function(x){$('t-'+x).hidden=x!==t});
+  }
+
+  function key(r){return String(r.nama||'').trim().toLowerCase()+'|'+String(r.kelas||'').trim().toUpperCase()}
+  function latestBy(rows){var m={};rows.forEach(function(r){var k=key(r);if(!m[k]||String(r.waktu)>String(m[k].waktu))m[k]=r});return m}
+  function roster(){
+    var L=latestBy(D.login), K=latestBy(D.kelompok), out={};
+    Object.keys(L).forEach(function(k){out[k]={nama:L[k].nama,kelas:String(L[k].kelas).toUpperCase(),kelompok:''}});
+    Object.keys(K).forEach(function(k){
+      if(!out[k]) out[k]={nama:K[k].nama,kelas:String(K[k].kelas).toUpperCase(),kelompok:''};
+      out[k].kelompok=String(K[k].kelompok||'');
+    });
+    return Object.keys(out).map(function(k){return out[k]}).sort(function(a,b){return a.kelas.localeCompare(b.kelas)||a.nama.localeCompare(b.nama)});
+  }
+  function kelasList(){
+    var s={};roster().forEach(function(r){s[r.kelas]=1});D.poster.forEach(function(p){if(p.kelas)s[String(p.kelas).toUpperCase()]=1});
+    return Object.keys(s).sort();
+  }
+  function fmt(w){try{return new Date(w).toLocaleString('id-ID',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return w}}
+  function newestIds(){ // poster terbaru per kelas+kelompok
+    var m={};D.poster.forEach(function(p){var k=String(p.kelas).toUpperCase()+'|'+p.kelompok;if(!m[k]||String(p.waktu)>String(m[k].waktu))m[k]=p});
+    var ids={};Object.keys(m).forEach(function(k){ids[m[k].waktu+'|'+m[k].nama]=1});return ids;
+  }
+  function card(p,isNew){
+    var src=ELIT.posterSrc(p), full=ELIT.posterFull(p)||src;
+    return '<article class="pc"><div class="im" data-full="'+esc(full)+'">'+(src?'<img loading="lazy" src="'+esc(src)+'" alt="Poster '+esc(p.judul)+'">':'')+(isNew?'<span class="new">TERBARU</span>':'')+'</div>'+
+      '<div class="bd"><h4>'+esc(p.judul||'(tanpa judul)')+'</h4>'+
+      '<div class="meta">Kelompok '+esc(p.kelompok)+' · '+esc(String(p.kelas).toUpperCase())+' · '+esc(p.nama)+'</div>'+
+      '<div class="meta">'+esc(fmt(p.waktu))+'</div>'+
+      (p.deskripsi?'<div class="desc">'+esc(p.deskripsi)+'</div>':'')+
+      (full?'<a href="'+esc(full)+'" target="_blank" rel="noopener">Buka ukuran penuh ↗</a>':'')+'</div></article>';
+  }
+
+  function render(){
+    var R=roster(), kl=kelasList(), kelSet={};
+    R.forEach(function(r){if(r.kelompok)kelSet[r.kelas+'|'+r.kelompok]=1});
+    $('sSiswa').textContent=R.length; $('sKelas').textContent=kl.length; $('sKel').textContent=Object.keys(kelSet).length; $('sPoster').textContent=D.poster.length;
+    var ids=newestIds(), sorted=D.poster.slice().sort(function(a,b){return String(b.waktu).localeCompare(String(a.waktu))});
+    $('recent').innerHTML=sorted.length?sorted.slice(0,6).map(function(p){return card(p,!!ids[p.waktu+'|'+p.nama])}).join(''):'<div class="empty" style="grid-column:1/-1">Belum ada poster yang dikirim.</div>';
+
+    // filter kelas
+    function fillSel(el,opts,all){var v=el.value;el.innerHTML='<option value="">'+all+'</option>'+opts.map(function(o){return'<option value="'+esc(o)+'">'+esc(o)+'</option>'}).join('');if(opts.indexOf(v)>-1)el.value=v}
+    fillSel($('fkKelas'),kl,'Semua kelas'); fillSel($('fpKelas'),kl,'Semua kelas');
+    var kg={};D.poster.forEach(function(p){kg[p.kelompok]=1});R.forEach(function(r){if(r.kelompok)kg[r.kelompok]=1});
+    fillSel($('fpKel'),Object.keys(kg).sort(function(a,b){return a-b}),'Semua kelompok');
+    renderKel(); renderPoster();
+  }
+  function renderKel(){
+    var R=roster(), fk=$('fkKelas').value, by={};
+    R.forEach(function(r){if(fk&&r.kelas!==fk)return;(by[r.kelas]=by[r.kelas]||[]).push(r)});
+    var ks=Object.keys(by).sort();
+    if(!ks.length){$('kelBox').innerHTML='<div class="empty">Belum ada siswa yang masuk.</div>';return}
+    $('kelBox').innerHTML=ks.map(function(k){
+      var g={},none=[];by[k].forEach(function(r){if(r.kelompok)(g[r.kelompok]=g[r.kelompok]||[]).push(r.nama);else none.push(r.nama)});
+      var gs=Object.keys(g).sort(function(a,b){return a-b});
+      return '<div class="kelas"><h3>Kelas '+esc(k)+' <span class="tag">'+by[k].length+' siswa</span></h3>'+
+        (gs.length?'<div class="gg">'+gs.map(function(n){return'<div class="g"><h4>Kelompok '+esc(n)+' ('+g[n].length+')</h4>'+g[n].map(function(x){return'<span class="chip">'+esc(x)+'</span>'}).join('')+'</div>'}).join('')+'</div>':'<div class="none">Belum ada yang memilih kelompok.</div>')+
+        (none.length&&gs.length?'<div class="none"><b>Belum memilih kelompok:</b> '+none.map(esc).join(', ')+'</div>':'')+'</div>';
+    }).join('');
+  }
+  function renderPoster(){
+    var fk=$('fpKelas').value, fg=$('fpKel').value, ids=newestIds();
+    var rows=D.poster.filter(function(p){return(!fk||String(p.kelas).toUpperCase()===fk)&&(!fg||String(p.kelompok)===fg)})
+      .sort(function(a,b){return String(b.waktu).localeCompare(String(a.waktu))});
+    $('pBox').innerHTML=rows.length?rows.map(function(p){return card(p,!!ids[p.waktu+'|'+p.nama])}).join(''):'<div class="empty" style="grid-column:1/-1">Belum ada poster untuk filter ini.</div>';
+  }
+  $('fkKelas').onchange=renderKel; $('fpKelas').onchange=renderPoster; $('fpKel').onchange=renderPoster;
+
+  // lightbox
+  document.addEventListener('click',function(e){
+    var im=e.target.closest&&e.target.closest('.im');
+    if(im&&im.dataset.full){$('lbImg').src=im.dataset.full;$('lb').classList.add('on')}
+  });
+  $('lb').onclick=function(){this.classList.remove('on')};
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('lb').classList.remove('on')});
+
+  // CSV
+  $('csv').onclick=function(){
+    var rows=tab==='poster'?[['Waktu','Kelas','Kelompok','Nama pengirim','Judul','Deskripsi','Tautan gambar']].concat(D.poster.slice().sort(function(a,b){return String(a.waktu).localeCompare(String(b.waktu))}).map(function(p){return[p.waktu,String(p.kelas).toUpperCase(),p.kelompok,p.nama,p.judul,p.deskripsi,p.fileId?'https://drive.google.com/file/d/'+p.fileId+'/view':'(tersimpan di browser)']}))
+      :[['Kelas','Nama','Kelompok']].concat(roster().map(function(r){return[r.kelas,r.nama,r.kelompok]}));
+    var csv='\ufeff'+rows.map(function(r){return r.map(function(c){return'"'+String(c==null?'':c).replace(/"/g,'""')+'"'}).join(',')}).join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    a.download=(tab==='poster'?'poster':'siswa-kelompok')+'-elitlab.csv';document.body.appendChild(a);a.click();a.remove();
+  };
+
+  function setStatus(res){
+    var s=$('status');
+    if(!ELIT.ready()){s.className='status loc';s.innerHTML='<i class="dot"></i><span>Mode lokal: server belum diatur, hanya menampilkan data dari browser ini.</span>';}
+    else if(res&&res.remote){s.className='status ok';s.innerHTML='<i class="dot"></i><span>Tersambung ke server · diperbarui '+new Date().toLocaleTimeString('id-ID')+'</span>';}
+    else{s.className='status bad';s.innerHTML='<i class="dot"></i><span>Server tidak terjangkau, menampilkan data lokal. '+esc((res&&res.error)||'')+'</span>';}
+  }
+  function load(){
+    $('muat').disabled=true;
+    return Promise.all([ELIT.list('login'),ELIT.list('kelompok'),ELIT.list('poster')]).then(function(r){
+      D.login=r[0].rows;D.kelompok=r[1].rows;D.poster=r[2].rows;
+      setStatus(r.every(function(x){return x.remote})?{remote:true}:(r.find(function(x){return x.error})||{}));
+      render();
+    }).then(function(){$('muat').disabled=false});
+  }
+  $('muat').onclick=load; load(); setInterval(load,30000);
+})();
+</script>
+</body>
+</html>

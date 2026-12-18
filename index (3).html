@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-lit lab | Dilemma-STEAM Interactive Learning Environment</title>
+
+<script src="elit-db.js"></script>
+<script>try{ELIT.guardSiswa()}catch(e){}</script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- MathJax for LaTeX Equations -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+
+<!-- MathJax -->
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [
+            ['$', '$'],
+            ['\\(', '\\)']
+        ],
+        displayMath: [
+            ['$$', '$$'],
+            ['\\[', '\\]']
+        ]
+    },
+    options: {
+        skipHtmlTags: [
+            'script',
+            'noscript',
+            'style',
+            'textarea',
+            'pre',
+            'code'
+        ]
+    }
+};
+</script>
+<script
+    id="MathJax-script"
+    async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        red: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            600: '#dc2626',
+                            700: '#b91c1c',
+                            900: '#7f1d1d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+<!-- ================= GOOGLE SHEETS E-LIT LAB ================= -->
+<script>
+const ELIT_SHEETS_API = "https://script.google.com/macros/s/AKfycbw3BXEx9TugZNn_iFRMZJaBV7ddf6ECqS8b1dN_4EI-hABeWQaRDMpmmCngVHa42OM0/exec";
+
+async function kirimKeSpreadsheet(payload) {
+    try {
+        await fetch(ELIT_SHEETS_API, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(payload)
+        });
+        return { ok: true };
+    } catch (error) {
+        console.error("Gagal mengirim data ke Google Sheets:", error);
+        return { ok: false, error };
+    }
+}
+</script>
+<!-- ========================================================== -->
+
+</head><body class="bg-slate-50 text-slate-800 font-sans leading-relaxed">
+<!-- ===== LOGIN SISWA / GURU (muncul di atas halaman sampai masuk) ===== -->
+<style>
+#elitLogin{display:none;position:fixed;inset:0;z-index:99999;align-items:center;justify-content:center;padding:20px;overflow:auto;
+  font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif;color:#0f172a;
+  background:radial-gradient(1000px 520px at 15% 10%,rgba(250,204,21,.18),transparent 60%),radial-gradient(800px 520px at 90% 90%,rgba(34,197,94,.16),transparent 60%),linear-gradient(180deg,#0b1626,#0f172a)}
+html.elit-lock #elitLogin{display:flex}
+html.elit-lock body{overflow:hidden}
+#elitLogin *{box-sizing:border-box}
+#elitLogin .lc{width:100%;max-width:440px;background:#fff;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:28px 26px 22px;animation:elitUp .6s ease-out both}
+@keyframes elitUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#elitLogin .bd{display:inline-block;background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:800;letter-spacing:.1em;padding:6px 12px;border-radius:999px}
+#elitLogin h2{margin:12px 0 4px;font-size:26px;line-height:1.15;font-weight:900;letter-spacing:-.02em}
+#elitLogin h2 span{color:#dc2626}
+#elitLogin .sb{margin:0 0 18px;color:#64748b;font-size:14px;line-height:1.6}
+#elitLogin .rl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+#elitLogin .rb{border:2px solid #e2e8f0;background:#f8fafc;border-radius:16px;padding:12px 8px;cursor:pointer;font:inherit;font-weight:800;font-size:15px;color:#475569;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.2s}
+#elitLogin .rb small{font-weight:500;font-size:11px;color:#94a3b8}
+#elitLogin .rb[aria-pressed=true]{border-color:#dc2626;background:#fef2f2;color:#b91c1c;box-shadow:0 8px 20px rgba(220,38,38,.15)}
+#elitLogin label{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#334155;margin:0 0 5px}
+#elitLogin input{width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:12px;font:inherit;font-size:15px;background:#fff}
+#elitLogin input:focus{outline:none;border-color:#dc2626;box-shadow:0 0 0 3px rgba(220,38,38,.18)}
+#elitLogin .rw{margin-bottom:14px}
+#elitLogin .go{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:800;font-size:16px;color:#fff;background:#dc2626;cursor:pointer;box-shadow:0 12px 26px rgba(220,38,38,.3);transition:.2s}
+#elitLogin .go:hover{background:#b91c1c;transform:translateY(-2px)}
+#elitLogin .er{display:none;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;border-radius:12px;padding:10px 12px;font-size:13px;margin:0 0 12px}
+#elitLogin .er.on{display:block}
+#elitLogin .ft{margin-top:14px;text-align:center;font-size:11px;color:#94a3b8}
+#elitLogin [hidden]{display:none!important}
+</style>
+<div id="elitLogin" role="dialog" aria-modal="true" aria-label="Masuk ke E-lit lab">
+  <div class="lc">
+    <span class="bd">MASUK</span>
+    <h2>Selamat datang di <span>E-LIT LAB</span></h2>
+    <p class="sb">Pilih peranmu, lalu masuk untuk mulai belajar.</p>
+    <div class="rl" role="group" aria-label="Pilih peran">
+      <button type="button" class="rb" id="elRS" aria-pressed="true"><span style="font-size:22px">🎓</span>Siswa<small>nama dan kelas</small></button>
+      <button type="button" class="rb" id="elRG" aria-pressed="false"><span style="font-size:22px">👩‍🏫</span>Guru<small>kode guru</small></button>
+    </div>
+    <p class="er" id="elErr" role="alert"></p>
+    <form id="elFS" autocomplete="off">
+      <div class="rw"><label for="elNama">Nama Lengkap</label><input id="elNama" placeholder="Ketik namamu…" required></div>
+      <div class="rw"><label for="elKelas">Kelas</label><input id="elKelas" placeholder="Contoh: X-1" required></div>
+      <button class="go" type="submit">Masuk sebagai Siswa →</button>
+    </form>
+    <form id="elFG" autocomplete="off" hidden>
+      <div class="rw"><label for="elKode">Kode Guru</label><input id="elKode" type="password" placeholder="Masukkan kode guru…" required></div>
+      <button class="go" type="submit">Masuk sebagai Guru →</button>
+    </form>
+    <div class="ft">© 2026 E-lit Lab by Echa Balqis Putri Ernowo</div>
+  </div>
+</div>
+<script>
+(function(){
+  if(typeof ELIT==='undefined') return;
+  var $=function(i){return document.getElementById(i)};
+  var q=new URLSearchParams(location.search);
+  function role(r){
+    $('elRS').setAttribute('aria-pressed',r==='siswa'); $('elRG').setAttribute('aria-pressed',r==='guru');
+    $('elFS').hidden=r!=='siswa'; $('elFG').hidden=r!=='guru'; $('elErr').classList.remove('on');
+    setTimeout(function(){($(r==='siswa'?'elNama':'elKode')).focus()},30);
+  }
+  function err(m){var e=$('elErr');e.textContent=m;e.classList.add('on')}
+  $('elRS').onclick=function(){role('siswa')}; $('elRG').onclick=function(){role('guru')};
+  if(q.get('role')==='guru') role('guru');
+  function nextPage(){var n=q.get('next')||'';return /^[A-Za-z0-9_\-]+\.html$/.test(n)&&n!=='guru.html'?n:''}
+  $('elFS').onsubmit=function(e){
+    e.preventDefault();
+    if(!ELIT.loginSiswa($('elNama').value,$('elKelas').value)){err('Isi nama dan kelas dulu ya.');return}
+    var n=nextPage(); if(n){location.href=n;return}
+    document.documentElement.classList.remove('elit-lock'); window.scrollTo(0,0);
+    if(history.replaceState) history.replaceState(null,'',location.pathname);
+    location.reload();   // muat ulang agar kartu kelompok membaca data siswa yang baru masuk
+  };
+  $('elFG').onsubmit=function(e){
+    e.preventDefault();
+    if(!ELIT.loginGuru($('elKode').value)){err('Kode guru salah. Coba lagi.');$('elKode').select();return}
+    location.href='guru.html';
+  };
+  if(document.documentElement.classList.contains('elit-lock')) setTimeout(function(){$('elNama').focus()},50);
+})();
+</script>
+<!-- ===== AKHIR LOGIN ===== -->
+
+
+<!-- 1. HEADER / NAVBAR (Bar Merah + Alas Putih Kapsul di Kiri & Kanan) -->
+<nav class="fixed top-0 left-0 w-full bg-red-600 shadow-lg border-b border-red-700 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+            
+            <!-- Pojok Kiri: 3 Logo Gambar dengan ALAS PUTIH KAPSUL -->
+            <div class="flex items-center gap-2 sm:gap-3 bg-white px-3 sm:px-4 py-1.5 rounded-full shadow-md">
+                <!-- Logo 1: Unesa -->
+                <img src="logounesa.png" alt="Logo Unesa" class="h-7 sm:h-9 w-auto object-contain">
+                <!-- Logo 2: Kemendikbud -->
+                <img src="kemendikbud.png" alt="Logo Kemendikbud" class="h-7 sm:h-9 w-auto object-contain">
+                <!-- Logo 3: Kurikulum Merdeka -->
+                <img src="kurmer.png" alt="Logo Kurikulum Merdeka" class="h-7 sm:h-9 w-auto object-contain">
+            </div>
+
+            <!-- Pojok Kanan: Nama Web dengan ALAS PUTIH KAPSUL + GLOW + EMOT -->
+            <div class="flex items-center gap-1 font-black text-lg sm:text-xl tracking-tight text-slate-900 bg-white px-4 py-1.5 rounded-full shadow-md">
+                <!-- Emot Kiri: Berkilau -->
+                <span class="inline-block animate-pulse text-base sm:text-lg">✨</span>
+                
+                <!-- Teks E-lit lab (Warna Merah Glowing) -->
+                <span>E-lit <span class="text-red-600 drop-shadow-[0_0_8px_rgba(220,38,38,0.8)]">lab</span></span>
+                
+                <!-- Emot Kanan: Membal / Bounce -->
+                <span class="inline-block animate-bounce text-base sm:text-lg">⚡</span>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- =========================================================
+     2. HERO / SECTION SAPAAN E-LIT LAB
+     Full-screen animated background
+     ========================================================= -->
+
+<section class="elit-hero">
+
+    <!-- BACKGROUND ANIMASI -->
+    <div class="elit-hero-bg"></div>
+
+    <!-- OVERLAY GRADIENT -->
+    <div class="elit-hero-overlay"></div>
+
+    <!-- CAHAYA BERGERAK -->
+    <div class="energy-glow glow-1"></div>
+    <div class="energy-glow glow-2"></div>
+    <div class="energy-glow glow-3"></div>
+
+    <!-- PARTIKEL -->
+    <div class="energy-particles">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- ISI HERO -->
+    <div class="elit-hero-content">
+
+        <div class="hero-mini-badge">
+            Dilemma-STEAM Interactive Learning
+        </div>
+
+        <h1>
+            Welcome to
+            <span>E-LIT LAB</span>
+        </h1>
+
+        <p>
+            Selamat datang di E-lit Lab! Ini adalah platform pembelajaran
+            interaktif yang dirancang khusus untuk membantu kamu mengeksplorasi
+            dunia Fisika Energi Terbarukan dengan cara yang seru, nyata, dan
+            menyenangkan.
+        </p>
+
+        <p class="hero-subtext">
+            Yuk, siapkan dirimu dan mulailah berpetualang menjadi generasi muda
+            yang cerdas, bijak, dan peduli terhadap masa depan energi bumi!
+        </p>
+
+        <div class="hero-button-wrapper">
+            <a href="#tujuan pembelajaran" class="elit-start-button">
+                <span>Mulai Belajar</span>
+                <span class="hero-arrow">→</span>
+            </a>
+        </div>
+
+    </div>
+
+    <!-- PETUNJUK SCROLL -->
+    <div class="hero-scroll-indicator">
+        <span>Scroll untuk mulai mengeksplorasi</span>
+        <div class="scroll-line"></div>
+    </div>
+
+</section>
+
+<!-- 3. PEMBATAS (DIVIDER) WARNA HIJAU ESTETIK -->
+<div class="w-full h-2 bg-gradient-to-r from-red-500 via-teal-400 to-red-600"></div>
+          
+<!-- SECTION Tujuan Pembelajaran -->
+        <section id="tujuan pembelajaran" class="py-12 bg-slate-100">
+          <div class="max-w-4xl mx-auto px-4">
+        
+            <!-- Judul Section -->
+            <div class="text-center mb-12">
+               <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+                   Tujuan Pembelajaran
+               </h2>
+            </div>
+        
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-red-500 transition">
+                <div class="w-10 h-10 bg-red-100 text-red-600 rounded-xl flex items-center justify-center font-bold mb-4">1</div>
+                <p class="text-xs text-slate-600 leading-relaxed">Peserta didik mampu mengklasifikasikan bentuk-bentuk energi serta menganalisis potensi sumber energi terbarukan dalam memenuhi kebutuhan masyarakat.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-red-500 transition">
+                <div class="w-10 h-10 bg-red-100 text-red-600 rounded-xl flex items-center justify-center font-bold mb-4">2</div>
+                <p class="text-xs text-slate-600 leading-relaxed">Peserta didik mampu mengevaluasi dilema teknis dan dampak ekologis pemanfaatan energi terbarukan.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-red-500 transition">
+                <div class="w-10 h-10 bg-red-100 text-red-600 rounded-xl flex items-center justify-center font-bold mb-4">3</div>
+                <p class="text-xs text-slate-600 leading-relaxed">Peserta didik mampu menganalisis hubungan antara daya, energi, dan efisiensi.</p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:border-red-500 transition">
+                <div class="w-10 h-10 bg-red-100 text-red-600 rounded-xl flex items-center justify-center font-bold mb-4">4</div>
+                <p class="text-xs text-slate-600 leading-relaxed">Peserta didik mampu merancang dan mengevaluasi solusi sistem energi terbarukan berbasis cerita dilemma dan STEAM.</p>
+            </div>
+        </div>
+    </section>
+
+<!-- =========================================================
+     SECTION PRETEST LITERASI ENERGI
+     Tempelkan bagian ini di bawah SECTION "TUJUAN PEMBELAJARAN"
+     ========================================================= -->
+
+<section id="pretest-literasi-energi" class="pretest-section">
+    <div class="pretest-container">
+        <div class="pretest-header">
+            <span class="pretest-badge">PRETEST</span>
+            <h2>Pretest Literasi Energi</h2>
+            <p>
+                Uji kemampuan awalmu dalam menganalisis berbagai persoalan
+                energi, energi terbarukan, efisiensi energi, dan dampaknya
+                terhadap lingkungan.
+            </p>
+        </div>
+
+        <div class="pretest-info">
+            <div class="pretest-info-item">
+                <strong>6</strong>
+                <span>Soal Essay</span>
+            </div>
+            <div class="pretest-info-item">
+                <strong>180 Detik</strong>
+                <span>Waktu Setiap Soal</span>
+            </div>
+        </div>
+
+        <div class="pretest-note">
+            <strong>Petunjuk:</strong>
+            Siapkan diri sebelum memulai. Kerjakan dengan teliti dan jujur untuk menguji pemahaman awal kamu.Setiap soal memiliki batas waktu 90 detik. 
+        </div>
+
+        <a href="pretestt.html" class="btn-pretest">
+            Kerjakan Pretest
+            <span>→</span>
+        </a>
+    </div>
+</section>
+
+<style>
+    .pretest-section {
+        padding: 80px 6%;
+        background: #f7f9fc;
+    }
+
+    .pretest-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 45px;
+        background: #ffffff;
+        border: 1px solid #e5eaf1;
+        border-radius: 24px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.06);
+        text-align: center;
+    }
+
+    .pretest-header {
+        max-width: 800px;
+        margin: 0 auto 30px;
+    }
+
+    .pretest-badge {
+        display: inline-block;
+        padding: 8px 18px;
+        margin-bottom: 15px;
+        border-radius: 999px;
+        background: #ffe4e4;
+        color: #d71920;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+    }
+
+    .pretest-header h2 {
+        margin: 0 0 12px;
+        color: #102a43;
+        font-size: clamp(26px, 3vw, 34px);
+        font-weight: 800;
+    }
+
+    .pretest-header p {
+        margin: 0;
+        color: #52667a;
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+    .pretest-info {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        max-width: 800px;
+        margin: 30px auto;
+    }
+
+    .pretest-info-item {
+        padding: 22px 15px;
+        border-radius: 16px;
+        background: #f8fafc;
+        border: 1px solid #e5eaf1;
+    }
+
+    .pretest-info-item strong {
+        display: block;
+        margin-bottom: 6px;
+        color: #d71920;
+        font-size: 25px;
+        font-weight: 800;
+    }
+
+    .pretest-info-item span {
+        color: #5b6b7d;
+        font-size: 14px;
+    }
+
+    .pretest-note {
+        max-width: 800px;
+        margin: 25px auto 30px;
+        padding: 18px 22px;
+        border-left: 5px solid #f4b400;
+        border-radius: 12px;
+        background: #fff8df;
+        color: #4b5563;
+        text-align: left;
+        line-height: 1.7;
+        font-size: 14px;
+    }
+
+    .btn-pretest {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 15px 30px;
+        border-radius: 14px;
+        background: #d71920;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 800;
+        transition: 0.2s ease;
+    }
+
+    .btn-pretest:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(215, 25, 32, 0.22);
+    }
+
+    .btn-pretest span {
+        font-size: 20px;
+    }
+
+    @media (max-width: 700px) {
+        .pretest-section {
+            padding: 55px 18px;
+        }
+
+        .pretest-container {
+            padding: 30px 20px;
+        }
+
+        .pretest-info {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<style>
+
+/* =========================================================
+   E-LIT LAB — FULL SCREEN HERO
+   ========================================================= */
+
+.elit-hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 110px 20px 80px;
+
+    color: white;
+    background: #0f172a;
+}
+
+
+/* =========================================================
+   BACKGROUND FOTO
+   ========================================================= */
+
+.elit-hero-bg {
+    position: absolute;
+    inset: -8%;
+
+    background-image: url('bg-energi-new.gif');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    transform: scale(1.05);
+
+    animation:
+        heroBackgroundMove 18s ease-in-out infinite alternate;
+
+    z-index: 0;
+}
+
+
+/* Gerakan background sangat pelan */
+@keyframes heroBackgroundMove {
+
+    0% {
+        transform: scale(1.05) translate3d(0, 0, 0);
+        background-position: 48% 50%;
+    }
+
+    50% {
+        transform: scale(1.11) translate3d(-1%, -0.5%, 0);
+        background-position: 52% 48%;
+    }
+
+    100% {
+        transform: scale(1.16) translate3d(1%, 0.5%, 0);
+        background-position: 48% 52%;
+    }
+
+}
+
+
+/* =========================================================
+   OVERLAY
+   ========================================================= */
+
+.elit-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(7, 20, 35, 0.72) 0%,
+            rgba(7, 20, 35, 0.48) 45%,
+            rgba(7, 20, 35, 0.72) 100%
+        );
+
+    z-index: 1;
+}
+
+
+/* =========================================================
+   LIGHT GLOW
+   ========================================================= */
+
+.energy-glow {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    filter: blur(70px);
+
+    opacity: 0.25;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+
+.glow-1 {
+    background: #facc15;
+
+    top: 8%;
+    left: 8%;
+
+    animation: glowMove1 10s ease-in-out infinite alternate;
+}
+
+
+.glow-2 {
+    background: #22c55e;
+
+    right: 5%;
+    bottom: 8%;
+
+    animation: glowMove2 12s ease-in-out infinite alternate;
+}
+
+
+.glow-3 {
+    background: #38bdf8;
+
+    left: 42%;
+    top: 25%;
+
+    opacity: 0.15;
+
+    animation: glowMove3 14s ease-in-out infinite alternate;
+}
+
+
+@keyframes glowMove1 {
+
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(70px, 40px) scale(1.2);
+    }
+
+}
+
+
+@keyframes glowMove2 {
+
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(-80px, -50px) scale(1.25);
+    }
+
+}
+
+
+@keyframes glowMove3 {
+
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(40px, -60px) scale(1.3);
+    }
+
+}
+
+
+/* =========================================================
+   PARTICLES
+   ========================================================= */
+
+.energy-particles {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+
+    z-index: 2;
+
+    pointer-events: none;
+}
+
+
+.energy-particles span {
+    position: absolute;
+
+    width: 5px;
+    height: 5px;
+
+    background: rgba(255, 255, 255, 0.7);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 10px rgba(255, 255, 255, 0.8);
+
+    animation: particleFloat 9s linear infinite;
+}
+
+
+/* posisi partikel */
+
+.energy-particles span:nth-child(1) {
+    left: 8%;
+    top: 80%;
+    animation-delay: 0s;
+}
+
+.energy-particles span:nth-child(2) {
+    left: 18%;
+    top: 55%;
+    animation-delay: 2s;
+}
+
+.energy-particles span:nth-child(3) {
+    left: 28%;
+    top: 85%;
+    animation-delay: 4s;
+}
+
+.energy-particles span:nth-child(4) {
+    left: 39%;
+    top: 70%;
+    animation-delay: 1s;
+}
+
+.energy-particles span:nth-child(5) {
+    left: 48%;
+    top: 90%;
+    animation-delay: 5s;
+}
+
+.energy-particles span:nth-child(6) {
+    left: 58%;
+    top: 65%;
+    animation-delay: 3s;
+}
+
+.energy-particles span:nth-child(7) {
+    left: 67%;
+    top: 82%;
+    animation-delay: 6s;
+}
+
+.energy-particles span:nth-child(8) {
+    left: 76%;
+    top: 58%;
+    animation-delay: 2.5s;
+}
+
+.energy-particles span:nth-child(9) {
+    left: 84%;
+    top: 78%;
+    animation-delay: 4.5s;
+}
+
+.energy-particles span:nth-child(10) {
+    left: 92%;
+    top: 62%;
+    animation-delay: 1.5s;
+}
+
+.energy-particles span:nth-child(11) {
+    left: 33%;
+    top: 40%;
+    animation-delay: 7s;
+}
+
+.energy-particles span:nth-child(12) {
+    left: 72%;
+    top: 35%;
+    animation-delay: 5.5s;
+}
+
+
+@keyframes particleFloat {
+
+    0% {
+        transform: translateY(40px) scale(0.7);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    50% {
+        transform: translateY(-80px) translateX(20px) scale(1);
+        opacity: 0.9;
+    }
+
+    80% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(-180px) translateX(-20px) scale(0.5);
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.elit-hero-content {
+    position: relative;
+    z-index: 5;
+
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    text-align: center;
+
+    animation: heroContentAppear 1.2s ease-out both;
+}
+
+
+@keyframes heroContentAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================================================
+   BADGE
+   ========================================================= */
+
+.hero-mini-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 18px;
+
+    margin-bottom: 22px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.14);
+
+    border: 1px solid rgba(255, 255, 255, 0.28);
+
+    backdrop-filter: blur(10px);
+
+    color: #ffffff;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 0.04em;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================================================
+   JUDUL
+   ========================================================= */
+
+.elit-hero h1 {
+
+    margin: 0;
+
+    color: white;
+
+    font-size: clamp(42px, 7vw, 78px);
+
+    line-height: 1.05;
+
+    font-weight: 900;
+
+    letter-spacing: -0.04em;
+
+    text-shadow:
+        0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+
+.elit-hero h1 span {
+
+    display: block;
+
+    margin-top: 5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #ffffff,
+            #fde68a,
+            #ffffff
+        );
+
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    color: transparent;
+
+    animation: titleShine 5s linear infinite;
+}
+
+
+@keyframes titleShine {
+
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+
+}
+
+
+/* =========================================================
+   DESKRIPSI
+   ========================================================= */
+
+.elit-hero-content > p {
+
+    max-width: 720px;
+
+    margin: 24px auto 0;
+
+    color: rgba(255, 255, 255, 0.92);
+
+    font-size: clamp(14px, 1.7vw, 17px);
+
+    line-height: 1.8;
+
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+
+.elit-hero .hero-subtext {
+
+    margin-top: 8px;
+
+    color: rgba(255, 255, 255, 0.76);
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   TOMBOL MULAI BELAJAR
+   ========================================================= */
+
+.hero-button-wrapper {
+
+    margin-top: 32px;
+}
+
+
+.elit-start-button {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 15px 28px;
+
+    border-radius: 999px;
+
+    background: #dc2626;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 16px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 12px 30px rgba(220, 38, 38, 0.35);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.elit-start-button:hover {
+
+    background: #ef4444;
+
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 18px 40px rgba(220, 38, 38, 0.5);
+}
+
+
+.hero-arrow {
+
+    font-size: 21px;
+
+    transition: transform 0.3s ease;
+}
+
+
+.elit-start-button:hover .hero-arrow {
+
+    transform: translateX(5px);
+}
+
+
+/* =========================================================
+   SCROLL INDICATOR
+   ========================================================= */
+
+.hero-scroll-indicator {
+
+    position: absolute;
+
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: rgba(255, 255, 255, 0.7);
+
+    font-size: 11px;
+
+    white-space: nowrap;
+}
+
+
+.scroll-line {
+
+    width: 45px;
+    height: 2px;
+
+    background: rgba(255, 255, 255, 0.55);
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+
+.scroll-line::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: -100%;
+
+    top: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: white;
+
+    animation: scrollLineMove 2s ease-in-out infinite;
+}
+
+
+@keyframes scrollLineMove {
+
+    0% {
+        left: -100%;
+    }
+
+    50% {
+        left: 0;
+    }
+
+    100% {
+        left: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+    .elit-hero {
+
+        padding:
+            100px
+            20px
+            70px;
+    }
+
+
+    .hero-mini-badge {
+
+        font-size: 11px;
+
+        padding: 7px 13px;
+    }
+
+
+    .elit-hero h1 {
+
+        font-size: 42px;
+    }
+
+
+    .elit-hero-content > p {
+
+        font-size: 13px;
+
+        line-height: 1.7;
+    }
+
+
+    .hero-subtext {
+
+        display: none;
+    }
+
+
+    .elit-start-button {
+
+        padding: 13px 23px;
+
+        font-size: 14px;
+    }
+
+
+    .hero-scroll-indicator {
+
+        bottom: 15px;
+
+        font-size: 9px;
+    }
+
+}
+
+</style>
+
+    <!-- 5. MASALAH AWAL (Video YouTube & Pertanyaan Pemantik Essay) -->
+    <section class="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-200">
+        <div class="text-center mb-8">
+          <span class="text-xs font-bold text-red-600 uppercase tracking-widest bg-red-50 px-3 py-1 rounded-full border border-red-100">
+                Reflection
+          </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Video Masalah Awal</h2>
+        </div>
+
+        <!-- Vid YouTube Embed (Sesuai Link dari Kamu) -->
+        <div class="overflow-hidden rounded-2xl border border-slate-200 shadow-lg bg-black mb-8">
+            <div class="relative w-full pt-[56.25%]">
+                <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/Ow880CGkRxA" title="Video Masalah Awal" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- SECTION PERTANYAAN PEMANTIK -->
+        <section id="pertanyaan-pemantik" class="py-12 bg-slate-100">
+          <div class="max-w-4xl mx-auto px-4">
+        
+            <!-- Judul Section -->
+            <div class="text-center mb-8">
+               <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-2">
+                   Pertanyaan Pemantik
+               </h2>
+               <p class="text-sm text-slate-600">
+                 Simak video di atas, isi identitasmu, lalu jawab pertanyaan di bawah ini untuk menguji pemahaman awalmu!
+               </p>
+            </div>
+
+            <!-- FORM UTAMA -->
+            <form id="formPemantik" onsubmit="prosesJawaban(event)" class="bg-white p-6 sm:p-8 rounded-2xl shadow-md border border-slate-200 space-y-8">
+            
+              <!-- IDENTITAS SISWA -->
+              <div class="bg-red-50 p-4 rounded-xl border border-red-200 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Lengkap</label>
+                    <input type="text" id="namaSiswa" required placeholder="Ketik namamu..." class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 bg-white">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kelas</label>
+                    <input type="text" id="kelasSiswa" required placeholder="Contoh: X-1" class="w-full px-3 py-2 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500 bg-white">
+                </div>
+              </div>
+
+              <!-- SOAL 1: ESSAY -->
+              <div class="space-y-3">
+                <div class="flex items-start gap-3">
+                    <span class="bg-red-600 text-white font-bold text-sm px-3 py-1 rounded-lg">Soal 1</span>
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-snug">
+                        Indonesia punya potensi energi bersih yang melimpah dari air, angin, hingga panas bumi. Tapi, kenapa kita tidak bisa begitu saja membangun Pembangkit Listrik Tenaga Air (PLTA) di semua tempat?
+                    </h3>
+                </div>
+                <textarea id="essay1" rows="3" required placeholder="Tuliskan jawaban dan alasanmu di sini..." class="w-full p-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"></textarea>
+              </div>
+
+              <hr class="border-slate-200">
+
+            <!-- SOAL 2: ESSAY -->
+            <div class="space-y-3">
+                <div class="flex items-start gap-3">
+                    <span class="bg-red-600 text-white font-bold text-sm px-3 py-1 rounded-lg">Soal 2</span>
+                    <h3 class="font-bold text-slate-800 text-sm sm:text-base leading-snug">
+                        Di video disebutkan jika energi bersih tergantung cuaca dan waktu. Jika energi matahari, kapan energi ini sama sekali tidak bisa dipakai?
+                    </h3>
+                </div>
+                <textarea id="essay2" rows="3" required placeholder="Tuliskan pendapatmu di sini..." class="w-full p-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-red-500 text-sm"></textarea>
+            </div>
+
+            <!-- TOMBOL SUBMIT -->
+            <div class="text-center pt-4">
+                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold px-8 py-3 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 active:scale-95">
+                    Kirim Jawaban
+                </button>
+            </div>
+
+        </form>
+    </div>
+</section>
+
+<!-- JAVASCRIPT LOGIK KOREKSI LANGSUNG -->
+<script>
+function prosesJawaban(e) {
+    e.preventDefault(); // Mencegah reload halaman
+
+    // Kirim data pemantik ke Google Sheets
+    kirimKeSpreadsheet({
+        type: "pemantik",
+        nama: document.getElementById("namaSiswa").value.trim(),
+        kelas: document.getElementById("kelasSiswa").value.trim(),
+        jawaban1: document.getElementById("essay1").value.trim(),
+        jawaban2: document.getElementById("essay2").value.trim()
+    });
+
+    // Beri info ke siswa bahwa jawaban telah direkam
+    alert("Jawabanmu berhasil direkam!");
+}
+</script>
+
+
+<!-- 6. SECTION CASE STUDY: SMA ARTEMIS -->
+<section id="case-study" class="py-12 bg-white">
+    <div class="max-w-5xl mx-auto px-4 space-y-10">
+
+        <!-- HEADER -->
+        <div class="text-center space-y-3">
+            <span class="text-xs font-bold text-red-600 uppercase tracking-widest bg-red-50 px-3 py-1 rounded-full border border-red-100">
+                  Exploration
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-slate-900">
+                Petualangan di SMA Artemis
+            </h2>
+        </div>
+
+        <!-- CERITA DILEMA -->
+        <div class="bg-amber-50 border border-amber-200 rounded-3xl p-6 sm:p-8 space-y-5">
+
+            <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+                <p>SMA Artemis ingin mulai memanfaatkan energi terbarukan untuk membantu memenuhi kebutuhan listrik sekolah. Sekolah memiliki beberapa pilihan sumber energi, yaitu energi matahari, angin, dan air. Namun, setiap sumber energi memiliki kondisi penggunaan yang berbeda. Ada sumber energi yang cocok digunakan ketika matahari tersedia, ada yang bergantung pada kecepatan angin, dan ada yang membutuhkan aliran air yang sesuai. Selain itu, sekolah juga perlu mempertimbangkan jumlah energi yang dapat dihasilkan, efisiensi penggunaan energi, serta dampaknya terhadap lingkungan sekitar.</p>
+                <p>Sekolah meminta bantuan kalian untuk menentukan sumber energi yang paling sesuai.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-amber-200 p-5">
+                <p class="text-xs font-bold uppercase tracking-wide text-amber-700 mb-2">Tantangan untuk kalian</p>
+                <p class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                    Berdasarkan data kondisi SMA Artemis, sumber energi terbarukan apa yang menurut kelompokmu paling sesuai untuk membantu memenuhi kebutuhan listrik sekolah? Apa bukti yang dapat mendukung keputusan kalian?
+                </p>
+            </div>
+        </div>
+
+        <!-- PILIH KELOMPOK (muncul di sintaks yang mulai meminta kerja kelompok) -->
+        <div id="pilihKelompok" class="bg-white border border-red-200 rounded-3xl p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                <div class="flex-1">
+                    <p class="text-xs font-bold uppercase tracking-wide text-red-600 mb-1">Kerja Kelompok</p>
+                    <h3 class="text-xl sm:text-2xl font-black text-slate-900">Pilih kelompokmu</h3>
+                    <p class="text-sm text-slate-600 mt-1 leading-relaxed">Mulai dari tahap ini kalian berdiskusi dan mengambil keputusan bersama. Pilih nomor kelompok sesuai pembagian dari gurumu, lalu tekan Gabung.</p>
+                </div>
+                <div class="flex items-end gap-3">
+                    <div>
+                        <label for="kelompokSelect" class="block text-xs font-bold text-slate-700 uppercase mb-1">Nomor Kelompok</label>
+                        <select id="kelompokSelect" class="px-3 py-2.5 border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-red-500 text-sm min-w-[130px]"></select>
+                    </div>
+                    <button id="kelompokBtn" type="button" class="bg-red-600 hover:bg-red-700 text-white font-bold px-5 py-2.5 rounded-lg shadow transition">Gabung</button>
+                </div>
+            </div>
+            <p id="kelompokInfo" class="text-sm mt-4 hidden"></p>
+        </div>
+        <script>
+        (function(){
+            var sel=document.getElementById('kelompokSelect'), btn=document.getElementById('kelompokBtn'), info=document.getElementById('kelompokInfo');
+            if(!sel||typeof ELIT==='undefined') return;
+            var s=ELIT.session()||{};
+            sel.innerHTML='<option value="">Pilih…</option>'+Array.from({length:10},function(_,i){return '<option value="'+(i+1)+'">Kelompok '+(i+1)+'</option>'}).join('');
+            function show(n){
+                info.classList.remove('hidden');
+                info.className='text-sm mt-4 font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3';
+                info.textContent='Kamu bergabung di Kelompok '+n+' ('+s.nama+', '+s.kelas+'). Kamu bisa mengganti pilihan kapan saja.';
+                btn.textContent='Ganti';
+            }
+            if(ELIT.kelompok()){ sel.value=ELIT.kelompok(); show(ELIT.kelompok()); }
+            btn.addEventListener('click',function(){
+                if(!sel.value){ info.classList.remove('hidden'); info.className='text-sm mt-4 font-semibold text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3'; info.textContent='Pilih nomor kelompok dulu ya.'; return; }
+                ELIT.setKelompok(sel.value); s=ELIT.session()||s; show(sel.value);
+            });
+        })();
+        </script>
+
+        <!-- PROFIL SMA ARTEMIS -->
+        <div class="space-y-5">
+            <div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900">Profil Energi SMA Artemis</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                    Sebelum menentukan pilihan, perhatikan kondisi lingkungan dan pola penggunaan listrik SMA Artemis. Data berikut merupakan data kasus yang disediakan untuk membantu kalian melakukan analisis.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5">
+                    <div class="text-2xl mb-2"></div>
+                    <p class="text-sm text-slate-600 mt-1">Sekolah memiliki area atap yang cukup luas dan menerima cahaya matahari pada siang hari.</p>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-5">
+                    <div class="text-2xl mb-2"></div>
+                    <p class="text-sm text-slate-600 mt-1">Sekolah memiliki area terbuka yang memungkinkan angin bergerak di sekitar lingkungan sekolah.</p>
+                </div>
+                <div class="bg-cyan-50 border border-cyan-200 rounded-2xl p-5">
+                    <div class="text-2xl mb-2"></div>
+                    <p class="text-sm text-slate-600 mt-1">Terdapat saluran air di sekitar sekolah yang memiliki aliran air sepanjang waktu pengamatan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATA KONDISI SUMBER -->
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-7 space-y-5">
+            <div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900">Data Kondisi Sumber Energi</h3>
+                <p class="text-sm text-slate-600 mt-1">Amati perubahan kondisi ketiga sumber energi dari pagi hingga sore.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                <table class="w-full min-w-[700px] text-sm text-left">
+                    <thead class="bg-slate-100 text-slate-700">
+                        <tr>
+                            <th class="p-3 font-bold">Waktu</th>
+                            <th class="p-3 font-bold">Matahari<br><span class="font-normal">Intensitas (W/m²)</span></th>
+                            <th class="p-3 font-bold">Angin<br><span class="font-normal">Kecepatan (m/s)</span></th>
+                            <th class="p-3 font-bold">Air<br><span class="font-normal">Debit (m³/s)</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr><td class="p-3 font-semibold">08.00</td><td class="p-3">420</td><td class="p-3">2,4</td><td class="p-3">0,72</td></tr>
+                        <tr><td class="p-3 font-semibold">09.00</td><td class="p-3">560</td><td class="p-3">2,8</td><td class="p-3">0,75</td></tr>
+                        <tr><td class="p-3 font-semibold">10.00</td><td class="p-3">720</td><td class="p-3">3,2</td><td class="p-3">0,78</td></tr>
+                        <tr><td class="p-3 font-semibold">11.00</td><td class="p-3">830</td><td class="p-3">3,7</td><td class="p-3">0,80</td></tr>
+                        <tr><td class="p-3 font-semibold">12.00</td><td class="p-3">900</td><td class="p-3">4,1</td><td class="p-3">0,82</td></tr>
+                        <tr><td class="p-3 font-semibold">13.00</td><td class="p-3">850</td><td class="p-3">4,5</td><td class="p-3">0,81</td></tr>
+                        <tr><td class="p-3 font-semibold">14.00</td><td class="p-3">700</td><td class="p-3">4,8</td><td class="p-3">0,79</td></tr>
+                        <tr><td class="p-3 font-semibold">15.00</td><td class="p-3">520</td><td class="p-3">4,6</td><td class="p-3">0,77</td></tr>
+                        <tr><td class="p-3 font-semibold">16.00</td><td class="p-3">310</td><td class="p-3">4,2</td><td class="p-3">0,74</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-2xl p-4 border border-amber-200">
+                    <p class="font-bold text-slate-900">Matahari</p>
+                    <p class="text-xs text-slate-600 mt-1">Intensitas meningkat menuju siang, kemudian menurun pada sore hari.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-blue-200">
+                    <p class="font-bold text-slate-900">Angin</p>
+                    <p class="text-xs text-slate-600 mt-1">Kecepatan angin meningkat hingga siang–sore dan kemudian mulai menurun.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-cyan-200">
+                    <p class="font-bold text-slate-900">Air</p>
+                    <p class="text-xs text-slate-600 mt-1">Debit air relatif stabil selama waktu pengamatan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- DATA KEBUTUHAN LISTRIK -->
+        <div class="bg-white border border-slate-200 rounded-3xl p-5 sm:p-7 space-y-5 shadow-sm">
+            <div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900">Data Kebutuhan Listrik SMA Artemis</h3>
+                <p class="text-sm text-slate-600 mt-1">Perhatikan kapan sekolah membutuhkan listrik paling banyak.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                <table class="w-full min-w-[600px] text-sm text-left">
+                    <thead class="bg-slate-100 text-slate-700">
+                        <tr>
+                            <th class="p-3 font-bold">Waktu</th>
+                            <th class="p-3 font-bold">Kebutuhan listrik</th>
+                            <th class="p-3 font-bold">Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr><td class="p-3 font-semibold">08.00–10.00</td><td class="p-3">Sedang</td><td class="p-3">Kegiatan belajar mulai berlangsung.</td></tr>
+                        <tr><td class="p-3 font-semibold">10.00–14.00</td><td class="p-3">Tinggi</td><td class="p-3">Penggunaan lampu, kipas, komputer, dan peralatan sekolah meningkat.</td></tr>
+                        <tr><td class="p-3 font-semibold">14.00–15.00</td><td class="p-3">Sedang</td><td class="p-3">Sebagian kegiatan sekolah masih berlangsung.</td></tr>
+                        <tr><td class="p-3 font-semibold">15.00–16.00</td><td class="p-3">Sedang</td><td class="p-3">Kegiatan sekolah mulai berkurang.</td></tr>
+                        <tr><td class="p-3 font-semibold">Setelah 16.00</td><td class="p-3">Rendah</td><td class="p-3">Sebagian besar kegiatan sekolah telah selesai.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- RINCIAN BEBAN -->
+        <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 sm:p-7 space-y-5">
+            <div>
+                <h3 class="text-xl sm:text-2xl font-black text-slate-900">Peralatan yang Menggunakan Listrik</h3>
+                <p class="text-sm text-slate-600 mt-1">Data ini dapat membantu kalian memahami pola penggunaan energi di sekolah.</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                <table class="w-full min-w-[650px] text-sm text-left">
+                    <thead class="bg-slate-100 text-slate-700">
+                        <tr>
+                            <th class="p-3 font-bold">Peralatan</th>
+                            <th class="p-3 font-bold">Waktu penggunaan</th>
+                            <th class="p-3 font-bold">Daya</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                        <tr><td class="p-3 font-semibold">Lampu kelas</td><td class="p-3">08.00–16.00</td><td class="p-3">20 W × 10</td></tr>
+                        <tr><td class="p-3 font-semibold">Kipas</td><td class="p-3">10.00–15.00</td><td class="p-3">45 W × 12</td></tr>
+                        <tr><td class="p-3 font-semibold">Komputer</td><td class="p-3">08.00–14.00</td><td class="p-3">100 W × 10</td></tr>
+                        <tr><td class="p-3 font-semibold">Pompa air</td><td class="p-3">08.00–09.00 dan 14.00–15.00</td><td class="p-3">250 W</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- PERTANYAAN EKSPLORASI -->
+        <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
+            <div class="text-center">
+                <p class="text-xs font-bold uppercase tracking-wide text-amber-400">Eksplorasi Awal</p>
+                <h3 class="text-xl sm:text-2xl font-black mt-1">Menurut dugaan awal kelompokmu, sumber energi mana yang paling sesuai? Gunakan minimal satu data sebagai alasan.</h3>
+            </div>
+
+            <div class="w-full bg-white rounded-2xl overflow-hidden shadow-inner border border-slate-700">
+                <!-- GANTI src DI BAWAH INI DENGAN LINK EMBED PADLET-MU -->
+                <iframe 
+                    src="https://padlet.com/echa23097/forum-diskusi-b33mmgrwdbcog6n7" 
+                    class="w-full h-[500px] border-0" 
+                    loading="lazy">
+                </iframe>
+            </div>
+
+            <div class="bg-amber-400/10 border border-amber-400/30 rounded-2xl p-5 text-sm text-slate-200 leading-relaxed">
+                <b class="text-amber-300">Catatan:</b> Dugaan awal kalian belum menjadi keputusan akhir. Pada tahap berikutnya, kalian akan mempelajari konsep dan melakukan penyelidikan untuk memperoleh bukti yang dapat digunakan dalam menentukan solusi.
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<style>
+/* Navigasi antarputemuan */
+.meeting-nav {
+    display:flex;
+    justify-content:center;
+    padding:36px 20px 18px;
+    background:#f8fafc;
+}
+.meeting-nav a {
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:14px 24px;
+    border-radius:999px;
+    background:#dc2626;
+    color:#fff;
+    text-decoration:none;
+    font-weight:800;
+    box-shadow:0 10px 24px rgba(220,38,38,.22);
+    transition:.2s ease;
+}
+.meeting-nav a:hover {
+    transform:translateY(-2px);
+    background:#b91c1c;
+}
+.meeting-nav .arrow { font-size:22px; line-height:1; }
+</style>
+
+<div class="meeting-nav">
+  <a href="index2.html" aria-label="Lanjut ke Pertemuan 2">
+    <span>Lanjut ke Pertemuan 2</span><span class="arrow">→</span>
+  </a>
+</div>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-slate-900 text-slate-400 text-xs py-8 text-center border-t border-slate-800">
+        <p>© 2026 E-lit Lab by Echa Balqis Putri Ernowo.</p>
+        <p class="mt-1 text-[11px] text-slate-500">Dikembangkan untuk Media Pembelajaran Fisika SMA Berbasis AI-Assisted Dilemma-STEAM.</p>
+    </footer>
+
+</body>
+</html>
